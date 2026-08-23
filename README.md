@@ -1,4 +1,4 @@
-<h1 align="center">Hi, I'm Abo El Nasr 👋</h1>
+<h1 align="center">Hi, I'm @boelnasr 👋</h1>
 
 <p align="center">
   <b>Robotics engineer working on manipulator kinematics, dynamics, motion planning, and learning-based control.</b><br>
