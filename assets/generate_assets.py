@@ -35,8 +35,11 @@ UI = "'D-DIN','Arial Narrow',Arial,Verdana,sans-serif"
 RADIUS = 4      # rounded.xs — chrome
 PILL = 32       # rounded.pill — the one ghost CTA silhouette
 
-REDUCE = ('<style>@media (prefers-reduced-motion:reduce){'
-          '.motion{display:none}.still{display:block}}.still{display:none}</style>')
+# Order matters: a media query adds no specificity, so the base rule must come
+# first or it silently overrides the reduced-motion override.
+REDUCE = ('<style>.still{display:none}'
+          '@media (prefers-reduced-motion:reduce){'
+          '.motion{display:none}.still{display:block}}</style>')
 
 
 def esc(s):
@@ -55,11 +58,11 @@ def w(s, size, bold=False, ls=0.0):
         if ch in _NARROW:
             total += 0.30
         elif ch in _WIDE:
-            total += 0.84
+            total += 0.92
         elif ch.isupper() or ch.isdigit():
-            total += 0.60
+            total += 0.68
         else:
-            total += 0.51
+            total += 0.55
     return total * size * (1.05 if bold else 1.0) + len(s) * ls
 
 
@@ -124,74 +127,141 @@ def plate(W, H, content, ground=NIGHT, eyebrow=None, eyebrow_right=None, label="
 # ---------------------------------------------------------------------------
 # Kinematic study — real 3R planar forward kinematics, drawn in white
 # ---------------------------------------------------------------------------
-L1, L2, L3 = 78.0, 62.0, 30.0
+L1, L2, L3 = 86.0, 66.0, 28.0
+
+# Joint angles, in SVG rotation terms (clockwise positive, links drawn pointing
+# up). Nesting three rotate transforms IS forward kinematics, so the animated
+# arm and the poses computed here below are the same mechanism, not two
+# drawings that happen to resemble each other.
+POSE_A = (-52.0, 48.0, 26.0)
+POSE_B = (34.0, 26.0, 16.0)
 
 
-def fk(t):
-    a1 = math.radians(135 - 90 * t)
-    a2 = a1 + math.radians(-60 + 40 * t)
-    a3 = a2 + math.radians(-35 + 25 * t)
-    p1 = (L1 * math.cos(a1), L1 * math.sin(a1))
-    p2 = (p1[0] + L2 * math.cos(a2), p1[1] + L2 * math.sin(a2))
-    p3 = (p2[0] + L3 * math.cos(a3), p2[1] + L3 * math.sin(a3))
-    return [(0.0, 0.0)] + [(x, -y) for x, y in (p1, p2, p3)]
+def joint_angles(t):
+    return tuple(a + (b - a) * t for a, b in zip(POSE_A, POSE_B))
 
 
-def pose_study(ox, oy, n=9):
-    reach = L1 + L2 + L3
-    a, b = math.radians(138), math.radians(42)
-    out = (f'\n  <path d="M{ox + reach * math.cos(a):.1f},{oy - reach * math.sin(a):.1f} '
-           f'A{reach},{reach} 0 0 1 {ox + reach * math.cos(b):.1f},'
-           f'{oy - reach * math.sin(b):.1f}" fill="none" stroke="{ON}" stroke-opacity="0.22" '
-           f'stroke-width="1" stroke-dasharray="3 5"/>')
+def chain(r1, r2, r3, l1=L1, l2=L2, l3=L3):
+    """Joint positions for a 3R planar chain, base at the origin."""
+    a1 = math.radians(r1)
+    a2 = a1 + math.radians(r2)
+    a3 = a2 + math.radians(r3)
+    pts = [(0.0, 0.0)]
+    for a, l in ((a1, l1), (a2, l2), (a3, l3)):
+        x, y = pts[-1]
+        pts.append((x + l * math.sin(a), y - l * math.cos(a)))
+    return pts
 
-    ee = []
-    for k in range(n):
-        t = k / (n - 1)
-        pts = fk(t)
-        ee.append((ox + pts[3][0], oy + pts[3][1]))
-        if k == n - 1:
-            continue
-        d = " ".join(f"{'M' if i == 0 else 'L'}{ox + x:.1f},{oy + y:.1f}"
-                     for i, (x, y) in enumerate(pts))
-        out += (f'\n  <path d="{d}" fill="none" stroke="{ON}" '
-                f'stroke-opacity="{0.10 + 0.20 * t:.3f}" stroke-width="2.4" '
-                f'stroke-linecap="round"/>')
 
-    trace = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in ee)
-    live = fk(1.0)
-    d = " ".join(f"{'M' if i == 0 else 'L'}{ox + x:.1f},{oy + y:.1f}"
-                 for i, (x, y) in enumerate(live))
-    joints = "".join(
-        f'\n  <circle cx="{ox + x:.1f}" cy="{oy + y:.1f}" r="{4.5 if i else 5.5}" '
-        f'fill="{NIGHT}" stroke="{ON}" stroke-width="2"/>'
-        for i, (x, y) in enumerate(live[:3]))
+def _joint(x, y, r=5.0, sw=2.0, op=1.0):
+    return (f'\n  <circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{NIGHT}" stroke="{ON}" '
+            f'stroke-opacity="{op}" stroke-width="{sw}"/>'
+            f'\n  <circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 0.28:.1f}" fill="{ON}" '
+            f'fill-opacity="{op}"/>')
 
-    return f"""{out}
-  <path id="trace" d="{trace}" fill="none" stroke="{ON}" stroke-opacity="0.4"
-        stroke-width="1" stroke-dasharray="2 4"/>
-  <path d="{d}" fill="none" stroke="{ON}" stroke-width="3" stroke-linecap="round"/>
-{joints}
-  <rect x="{ox - 26:.0f}" y="{oy - 1:.0f}" width="52" height="6" rx="1" fill="{ON}"
-        fill-opacity="0.5"/>
-  <circle class="still" cx="{ee[-1][0]:.1f}" cy="{ee[-1][1]:.1f}" r="4" fill="{ON}"/>
-  <circle class="motion" r="4" fill="{ON}">
-    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear"
-      keyPoints="0;1;0" keyTimes="0;0.5;1"><mpath href="#trace"/></animateMotion>
-  </circle>"""
+
+def _gripper(l3, span=6.0, depth=10.0, sw=2.4, op=1.0):
+    """Two fingers on the wrist, in the last link's local frame."""
+    return (f'\n    <path d="M{-span},{-l3} L{-span},{-l3 - depth} M{span},{-l3} '
+            f'L{span},{-l3 - depth} M{-span},{-l3} L{span},{-l3}" fill="none" stroke="{ON}" '
+            f'stroke-opacity="{op}" stroke-width="{sw}" stroke-linecap="round"/>')
+
+
+def _mount(sw=2.0):
+    """A hatched pedestal, drafting convention, so the arm stands on something."""
+    hatch = "".join(f'<line x1="{-14 + i * 9}" y1="16" x2="{-8 + i * 9}" y2="4" '
+                    f'stroke="{ON}" stroke-opacity="0.3" stroke-width="0.9"/>'
+                    for i in range(4))
+    return (f'\n  <path d="M-23,3 L23,3 L16,16 L-16,16 Z" fill="{NIGHT}" stroke="{ON}" '
+            f'stroke-width="{sw}" stroke-linejoin="round"/>{hatch}'
+            f'\n  <line x1="-27" y1="17" x2="27" y2="17" stroke="{ON}" stroke-width="{sw}"/>')
+
+
+def draw_pose(pts, op=1.0, sw=3.0, jr=5.0, grip=True):
+    """A static pose: links, joints, and the gripper on the wrist."""
+    d = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f},{y:.1f}" for i, (x, y) in enumerate(pts))
+    out = (f'\n  <path d="{d}" fill="none" stroke="{ON}" stroke-opacity="{op}" '
+           f'stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"/>')
+    for x, y in pts[:3]:
+        out += _joint(x, y, jr, sw * 0.66, op)
+    if grip:
+        wx, wy = pts[2]
+        tx, ty = pts[3]
+        ang = math.degrees(math.atan2(tx - wx, -(ty - wy)))
+        seg = math.hypot(tx - wx, ty - wy)
+        out += (f'\n  <g transform="translate({wx:.1f},{wy:.1f}) rotate({ang:.2f})">'
+                f'{_gripper(seg, sw=sw * 0.8, op=op)}</g>')
+    return out
+
+
+def pose_study(ox, oy):
+    """The hero mechanism. Under motion the arm itself sweeps; the gripper
+    traces the dashed path because it is attached to it. Under reduced motion
+    the same sweep reads as three stacked poses."""
+    trace = [chain(*joint_angles(k / 24))[3] for k in range(25)]
+    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in trace)
+
+    # travel limits, marked the way a drawing marks the ends of a stroke
+    limits = ""
+    for pt, nxt in ((trace[0], trace[1]), (trace[-1], trace[-2])):
+        dx, dy = nxt[0] - pt[0], nxt[1] - pt[1]
+        L = math.hypot(dx, dy) or 1
+        nx, ny = -dy / L, dx / L
+        limits += (f'\n  <line x1="{pt[0] - nx * 5:.1f}" y1="{pt[1] - ny * 5:.1f}" '
+                   f'x2="{pt[0] + nx * 5:.1f}" y2="{pt[1] + ny * 5:.1f}" stroke="{ON}" '
+                   f'stroke-opacity="0.4" stroke-width="1.2"/>')
+
+    ease = ('calcMode="spline" keyTimes="0;0.5;1" '
+            'keySplines="0.42 0 0.58 1;0.42 0 0.58 1"')
+    a, b = POSE_A, POSE_B
+    live = f"""
+  <g class="motion">
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+        values="{a[0]};{b[0]};{a[0]}" dur="7s" repeatCount="indefinite" {ease}/>
+      <line x1="0" y1="0" x2="0" y2="{-L1}" stroke="{ON}" stroke-width="3.4"
+            stroke-linecap="round"/>{_joint(0, 0, 5.5, 2.2)}
+      <g transform="translate(0,{-L1})">
+        <g>
+          <animateTransform attributeName="transform" type="rotate"
+            values="{a[1]};{b[1]};{a[1]}" dur="7s" repeatCount="indefinite" {ease}/>
+          <line x1="0" y1="0" x2="0" y2="{-L2}" stroke="{ON}" stroke-width="3.4"
+                stroke-linecap="round"/>{_joint(0, 0, 5, 2.2)}
+          <g transform="translate(0,{-L2})">
+            <g>
+              <animateTransform attributeName="transform" type="rotate"
+                values="{a[2]};{b[2]};{a[2]}" dur="7s" repeatCount="indefinite" {ease}/>
+              <line x1="0" y1="0" x2="0" y2="{-L3}" stroke="{ON}" stroke-width="3.4"
+                    stroke-linecap="round"/>{_joint(0, 0, 4.5, 2.2)}{_gripper(L3, sw=2.6)}
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>"""
+
+    still = '\n  <g class="still">'
+    for t, op in ((0.0, 0.28), (0.5, 0.5), (1.0, 1.0)):
+        still += draw_pose(chain(*joint_angles(t)), op=op)
+    still += "\n  </g>"
+
+    return (f'\n  <g transform="translate({ox},{oy})">'
+            f'\n  <path d="{path}" fill="none" stroke="{ON}" stroke-opacity="0.32" '
+            f'stroke-width="1" stroke-dasharray="3 4"/>{limits}'
+            f'{_mount()}{live}{still}\n  </g>')
 
 
 # ---------------------------------------------------------------------------
 # header.svg — the hero band
 # ---------------------------------------------------------------------------
 def header():
-    W, H = 1200, 260
+    W, H = 1200, 280
     c = f"  {REDUCE}"
-    c += display(24, 132, "boelnasr", 80)
-    c += micro(26, 162, "robot manipulators · kinematics · dynamics · control", op=0.72)
-    c += body(26, 200, "Open-source tooling that makes the math of robot arms usable.", 16)
-    c += pose_study(1046, 212)
-    c += micro(1176, 244, "kinematic study / 3R planar", anchor="end", op=0.45)
+    c += display(24, 142, "boelnasr", 80)
+    c += micro(26, 172, "robot manipulators · kinematics · dynamics · control", op=0.72)
+    c += body(26, 210, "Open-source tooling that makes the math of robot arms usable.", 16)
+    c += pose_study(1004, 220)
+    c += micro(1176, 264, "kinematic study / 3R planar", anchor="end", op=0.45)
     return plate(W, H, c, eyebrow="github.com/boelnasr", eyebrow_right="Germany",
                  label="boelnasr — robot manipulators, kinematics, dynamics, control")
 
@@ -262,7 +332,7 @@ def stack():
         ("Engineering", [("pytest", 1), ("GitHub Actions", 1), ("Sphinx / RTD", 0),
                          ("Docker", 0), ("Linux", 0), ("PyPI releases", 0)]),
     ]
-    W, PAD, GUT, FS, GAP = 1200, 24, 176, 16, 34.0
+    W, PAD, GUT, FS, GAP = 1200, 24, 176, 16, 40.0
     x0 = PAD + GUT
     avail = W - x0 - PAD
 
@@ -287,15 +357,15 @@ def stack():
 
         ry = y
         for row in rows:
-            rx = x0
-            for i, (name, core, iw) in enumerate(row):
+            spans = ""
+            for i, (name, core, _iw) in enumerate(row):
                 if i:
-                    c += (f'\n  <text x="{rx + GAP / 2:.1f}" y="{ry:.0f}" text-anchor="middle" '
-                          f'font-family="{UI}" font-size="{FS}" fill="{HAIR}">&#183;</text>')
-                    rx += GAP
-                c += body(rx, ry, name, FS, fill=ON if core else ON_MUTE,
-                          op=1.0 if core else 0.6, weight=700 if core else 400)
-                rx += iw
+                    spans += f'<tspan fill="{HAIR}">   ·   </tspan>'
+                spans += (f'<tspan font-weight="{700 if core else 400}" '
+                          f'fill="{ON if core else ON_MUTE}" '
+                          f'fill-opacity="{1.0 if core else 0.6}">{esc(name)}</tspan>')
+            c += (f'\n  <text x="{x0}" y="{ry:.0f}" font-family="{UI}" font-size="{FS}" '
+                  f'letter-spacing="0.32">{spans}</text>')
             ry += 28
         y = ry + 22
 
@@ -336,60 +406,80 @@ def figures():
 # ---------------------------------------------------------------------------
 # card-*.svg — hairline band, ghost pill role, imagery as the only ornament
 # ---------------------------------------------------------------------------
+def _seg(p, q, rp=0.0, rq=0.0, op=0.4, sw=1.3):
+    """A link that stops at each node's edge instead of running under it."""
+    dx, dy = q[0] - p[0], q[1] - p[1]
+    L = math.hypot(dx, dy)
+    if L < 1e-6:
+        return ""
+    ux, uy = dx / L, dy / L
+    return (f'<line x1="{p[0] + ux * rp:.1f}" y1="{p[1] + uy * rp:.1f}" '
+            f'x2="{q[0] - ux * rq:.1f}" y2="{q[1] - uy * rq:.1f}" stroke="{ON}" '
+            f'stroke-opacity="{op}" stroke-width="{sw}"/>')
+
+
+def _node(x, y, r=3.4, sw=1.5, op=1.0):
+    return (f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{NIGHT}" stroke="{ON}" '
+            f'stroke-opacity="{op}" stroke-width="{sw}"/>')
+
+
 def glyph_arm(x, y):
-    k = 0.44
-    pts = [(x + px * k, y + py * k + 30) for px, py in fk(0.4)]
-    d = " ".join(f"{'M' if i == 0 else 'L'}{px:.1f},{py:.1f}" for i, (px, py) in enumerate(pts))
-    s = f'<path d="{d}" fill="none" stroke="{ON}" stroke-width="2.2" stroke-linecap="round"/>'
-    for i, (px, py) in enumerate(pts[:3]):
-        s += (f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{2.8 if i else 3.4}" fill="{NIGHT}" '
-              f'stroke="{ON}" stroke-width="1.5"/>')
-    return s + (f'<rect x="{x - 12:.0f}" y="{y + 28:.0f}" width="25" height="4" rx="1" '
-                f'fill="{ON}" fill-opacity="0.5"/>')
+    """The hero mechanism at card scale. Scaled as a whole — link lengths, joint
+    radii, stroke and gripper together — so the proportions survive."""
+    k = 0.30
+    inner = _mount() + draw_pose(chain(*joint_angles(0.42)))
+    return (f'<g transform="translate({x},{y + 25}) scale({k})" '
+            f'stroke-width="1">{inner}</g>')
 
 
 def glyph_net(x, y):
+    """3-2-1 network: the residual collapsing to one physics loss."""
     left = [(x, y - 16), (x, y), (x, y + 16)]
-    mid = [(x + 24, y - 9), (x + 24, y + 9)]
-    right = [(x + 48, y)]
+    mid = [(x + 26, y - 9), (x + 26, y + 9)]
+    out = [(x + 52, y)]
     s = ""
     for a in left:
         for b in mid:
-            s += (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" stroke="{ON}" '
-                  f'stroke-opacity="0.35" stroke-width="1"/>')
+            s += _seg(a, b, 3.4, 3.4)
     for a in mid:
-        for b in right:
-            s += (f'<line x1="{a[0]}" y1="{a[1]}" x2="{b[0]}" y2="{b[1]}" stroke="{ON}" '
-                  f'stroke-opacity="0.35" stroke-width="1"/>')
-    for cx, cy in left + mid + right:
-        s += f'<circle cx="{cx}" cy="{cy}" r="3.2" fill="{ON}"/>'
-    return s
+        for b in out:
+            s += _seg(a, b, 3.4, 4.2)
+    for cx, cy in left + mid:
+        s += _node(cx, cy)
+    return s + _node(out[0][0], out[0][1], r=4.2, sw=1.8)
 
 
 def glyph_tree(x, y):
-    s = (f'<path d="M{x},{y - 14} l14,-7 l14,7 l0,16 l-14,7 l-14,-7 Z M{x},{y - 14} l14,7 '
-         f'l14,-7 M{x + 14},{y - 7} l0,16" fill="none" stroke="{ON}" stroke-opacity="0.55" '
-         f'stroke-width="1.3"/>')
-    s += (f'<path d="M{x + 34},{y + 2} l10,0 M{x + 40},{y - 2} l4,4 l-4,4" fill="none" '
-          f'stroke="{ON}" stroke-width="1.5"/>')
-    rx = x + 52
-    s += (f'<path d="M{rx},{y + 2} l10,0 M{rx + 10},{y + 2} l0,-12 l8,0 M{rx + 10},{y + 2} '
-          f'l0,12 l8,0" fill="none" stroke="{ON}" stroke-width="1.4"/>')
-    for cx, cy in ((rx, y + 2), (rx + 18, y - 10), (rx + 18, y + 14)):
-        s += f'<circle cx="{cx}" cy="{cy}" r="2.8" fill="{ON}"/>'
+    """An isometric solid resolving into a kinematic tree."""
+    s = (f'<path d="M{x},{y - 11} l13,-7 l13,7 l0,15 l-13,7 l-13,-7 Z" fill="none" '
+         f'stroke="{ON}" stroke-opacity="0.55" stroke-width="1.4" stroke-linejoin="round"/>'
+         f'<path d="M{x},{y - 11} l13,7 l13,-7 M{x + 13},{y - 4} l0,15" fill="none" '
+         f'stroke="{ON}" stroke-opacity="0.55" stroke-width="1.4"/>')
+    s += (f'<path d="M{x + 33},{y + 4} l9,0 M{x + 38},{y} l4,4 l-4,4" fill="none" '
+          f'stroke="{ON}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>')
+    root = (x + 51, y + 4)
+    hub = (x + 62, y + 4)
+    kids = [(x + 74, y - 8), (x + 74, y + 16)]
+    s += _seg(root, hub, 3.2, 0, op=0.75, sw=1.4)
+    for k in kids:
+        s += (f'<path d="M{hub[0]},{hub[1]} L{hub[0]},{k[1]} L{k[0] - 3.2},{k[1]}" '
+              f'fill="none" stroke="{ON}" stroke-opacity="0.75" stroke-width="1.4"/>')
+    s += _node(*root)
+    for k in kids:
+        s += _node(*k, r=3.2)
     return s
 
 
 def glyph_agents(x, y):
+    """Three actors reporting to one centralized critic."""
+    critic = (x + 22, y + 15)
     s = ""
     for i in range(3):
-        ax = x + i * 22
-        s += (f'<circle cx="{ax}" cy="{y - 14}" r="4" fill="none" stroke="{ON}" '
-              f'stroke-width="1.7"/>'
-              f'<line x1="{ax}" y1="{y - 9}" x2="{x + 22}" y2="{y + 12}" stroke="{ON}" '
-              f'stroke-opacity="0.35" stroke-width="1"/>')
-    return s + (f'<circle cx="{x + 22}" cy="{y + 17}" r="7" fill="none" stroke="{ON}" '
-                f'stroke-width="1.9"/>')
+        a = (x + i * 22, y - 16)
+        s += _seg(a, critic, 4.2, 7.5, op=0.4)
+    for i in range(3):
+        s += _node(x + i * 22, y - 16, r=4.2, sw=1.6)
+    return s + _node(critic[0], critic[1], r=7.5, sw=1.9)
 
 
 CARDS = [
@@ -420,17 +510,11 @@ def card(key, title, role, glyph, desc, meta):
     W, H = 588, 216
     c = ghost_pill(24, 24, role)
     c += display(24, 92, title, 27)
-    c += f'\n  <g>{glyph(W - 104, 46)}</g>'
+    c += f'\n  <g>{glyph(W - 108, 62)}</g>'
     for i, ln in enumerate(desc):
         c += body(24, 122 + i * 21, ln, 14, op=0.66)
     c += hairline(24, H - 44, W - 24)
-    x = 24.0
-    for i, t in enumerate(meta):
-        if i:
-            c += micro(x, H - 20, "/", op=0.3)
-            x += w("/", 12, ls=0.96) + 12
-        c += micro(x, H - 20, t, op=0.62)
-        x += w(t.upper(), 12, ls=0.96) + 12
+    c += micro(24, H - 20, "   /   ".join(meta), op=0.62)
     return plate(W, H, c, ground=NIGHT_SOFT, label=title)
 
 
