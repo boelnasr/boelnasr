@@ -220,7 +220,7 @@ Ships three front-ends: a **CLI**, a **PyQt6/VTK GUI** with an interactive joint
 <div align="center">
 
 <img height="170" src="https://github-readme-stats.vercel.app/api?username=boelnasr&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&theme=tokyonight&rank_icon=github"/>
-<img height="170" src="https://github-readme-streak-stats.herokuapp.com/?user=boelnasr&hide_border=true&theme=tokyonight"/>
+<img height="170" src="https://streak-stats.demolab.com/?user=boelnasr&hide_border=true&theme=tokyonight"/>
 
 <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=boelnasr&layout=compact&hide_border=true&langs_count=8&theme=tokyonight"/>
 
