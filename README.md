@@ -6,7 +6,7 @@
 
 </div>
 
-<img src="https://raw.githubusercontent.com/boelnasr/ManipulaPy/main/docs/source/_static/gifs/ur5_pick_motion.gif" align="right" width="380" alt="UR5 executing a quintic-timed reach trajectory in PyBullet"/>
+<img src="https://raw.githubusercontent.com/boelnasr/ManipulaPy/main/docs/source/_static/gifs/pick_and_place.gif" align="right" width="380" alt="Franka Panda picking a cube and placing it at a new pose"/>
 
 ## About
 

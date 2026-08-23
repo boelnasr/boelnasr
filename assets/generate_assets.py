@@ -14,6 +14,7 @@ linework and the rendered PyBullet captures the README embeds alongside.
     python3 assets/generate_assets.py
 """
 
+import base64
 import math
 from pathlib import Path
 
@@ -125,130 +126,24 @@ def plate(W, H, content, ground=NIGHT, eyebrow=None, eyebrow_right=None, label="
 
 
 # ---------------------------------------------------------------------------
-# Kinematic study — real 3R planar forward kinematics, drawn in white
+# The hero image. Illustration is not part of this design language — depth is
+# photographic — so the hero is a real ManipulaPy render, matted off its
+# PyBullet checkerboard by assets/extract_robot.py. It is inlined as a data URI
+# because an SVG loaded through <img> is a sandboxed context: it may not fetch
+# external files, so a relative href would silently render nothing.
 # ---------------------------------------------------------------------------
-L1, L2, L3 = 86.0, 66.0, 28.0
-
-# Joint angles, in SVG rotation terms (clockwise positive, links drawn pointing
-# up). Nesting three rotate transforms IS forward kinematics, so the animated
-# arm and the poses computed here below are the same mechanism, not two
-# drawings that happen to resemble each other.
-POSE_A = (-52.0, 48.0, 26.0)
-POSE_B = (34.0, 26.0, 16.0)
+ROBOT = OUT / "ur5.png"
+ROBOT_W, ROBOT_H = 720, 377
 
 
-def joint_angles(t):
-    return tuple(a + (b - a) * t for a, b in zip(POSE_A, POSE_B))
-
-
-def chain(r1, r2, r3, l1=L1, l2=L2, l3=L3):
-    """Joint positions for a 3R planar chain, base at the origin."""
-    a1 = math.radians(r1)
-    a2 = a1 + math.radians(r2)
-    a3 = a2 + math.radians(r3)
-    pts = [(0.0, 0.0)]
-    for a, l in ((a1, l1), (a2, l2), (a3, l3)):
-        x, y = pts[-1]
-        pts.append((x + l * math.sin(a), y - l * math.cos(a)))
-    return pts
-
-
-def _joint(x, y, r=5.0, sw=2.0, op=1.0):
-    return (f'\n  <circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{NIGHT}" stroke="{ON}" '
-            f'stroke-opacity="{op}" stroke-width="{sw}"/>'
-            f'\n  <circle cx="{x:.1f}" cy="{y:.1f}" r="{r * 0.28:.1f}" fill="{ON}" '
-            f'fill-opacity="{op}"/>')
-
-
-def _gripper(l3, span=6.0, depth=10.0, sw=2.4, op=1.0):
-    """Two fingers on the wrist, in the last link's local frame."""
-    return (f'\n    <path d="M{-span},{-l3} L{-span},{-l3 - depth} M{span},{-l3} '
-            f'L{span},{-l3 - depth} M{-span},{-l3} L{span},{-l3}" fill="none" stroke="{ON}" '
-            f'stroke-opacity="{op}" stroke-width="{sw}" stroke-linecap="round"/>')
-
-
-def _mount(sw=2.0):
-    """A hatched pedestal, drafting convention, so the arm stands on something."""
-    hatch = "".join(f'<line x1="{-14 + i * 9}" y1="16" x2="{-8 + i * 9}" y2="4" '
-                    f'stroke="{ON}" stroke-opacity="0.3" stroke-width="0.9"/>'
-                    for i in range(4))
-    return (f'\n  <path d="M-23,3 L23,3 L16,16 L-16,16 Z" fill="{NIGHT}" stroke="{ON}" '
-            f'stroke-width="{sw}" stroke-linejoin="round"/>{hatch}'
-            f'\n  <line x1="-27" y1="17" x2="27" y2="17" stroke="{ON}" stroke-width="{sw}"/>')
-
-
-def draw_pose(pts, op=1.0, sw=3.0, jr=5.0, grip=True):
-    """A static pose: links, joints, and the gripper on the wrist."""
-    d = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f},{y:.1f}" for i, (x, y) in enumerate(pts))
-    out = (f'\n  <path d="{d}" fill="none" stroke="{ON}" stroke-opacity="{op}" '
-           f'stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round"/>')
-    for x, y in pts[:3]:
-        out += _joint(x, y, jr, sw * 0.66, op)
-    if grip:
-        wx, wy = pts[2]
-        tx, ty = pts[3]
-        ang = math.degrees(math.atan2(tx - wx, -(ty - wy)))
-        seg = math.hypot(tx - wx, ty - wy)
-        out += (f'\n  <g transform="translate({wx:.1f},{wy:.1f}) rotate({ang:.2f})">'
-                f'{_gripper(seg, sw=sw * 0.8, op=op)}</g>')
-    return out
-
-
-def pose_study(ox, oy):
-    """The hero mechanism. Under motion the arm itself sweeps; the gripper
-    traces the dashed path because it is attached to it. Under reduced motion
-    the same sweep reads as three stacked poses."""
-    trace = [chain(*joint_angles(k / 24))[3] for k in range(25)]
-    path = "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in trace)
-
-    # travel limits, marked the way a drawing marks the ends of a stroke
-    limits = ""
-    for pt, nxt in ((trace[0], trace[1]), (trace[-1], trace[-2])):
-        dx, dy = nxt[0] - pt[0], nxt[1] - pt[1]
-        L = math.hypot(dx, dy) or 1
-        nx, ny = -dy / L, dx / L
-        limits += (f'\n  <line x1="{pt[0] - nx * 5:.1f}" y1="{pt[1] - ny * 5:.1f}" '
-                   f'x2="{pt[0] + nx * 5:.1f}" y2="{pt[1] + ny * 5:.1f}" stroke="{ON}" '
-                   f'stroke-opacity="0.4" stroke-width="1.2"/>')
-
-    ease = ('calcMode="spline" keyTimes="0;0.5;1" '
-            'keySplines="0.42 0 0.58 1;0.42 0 0.58 1"')
-    a, b = POSE_A, POSE_B
-    live = f"""
-  <g class="motion">
-    <g>
-      <animateTransform attributeName="transform" type="rotate"
-        values="{a[0]};{b[0]};{a[0]}" dur="7s" repeatCount="indefinite" {ease}/>
-      <line x1="0" y1="0" x2="0" y2="{-L1}" stroke="{ON}" stroke-width="3.4"
-            stroke-linecap="round"/>{_joint(0, 0, 5.5, 2.2)}
-      <g transform="translate(0,{-L1})">
-        <g>
-          <animateTransform attributeName="transform" type="rotate"
-            values="{a[1]};{b[1]};{a[1]}" dur="7s" repeatCount="indefinite" {ease}/>
-          <line x1="0" y1="0" x2="0" y2="{-L2}" stroke="{ON}" stroke-width="3.4"
-                stroke-linecap="round"/>{_joint(0, 0, 5, 2.2)}
-          <g transform="translate(0,{-L2})">
-            <g>
-              <animateTransform attributeName="transform" type="rotate"
-                values="{a[2]};{b[2]};{a[2]}" dur="7s" repeatCount="indefinite" {ease}/>
-              <line x1="0" y1="0" x2="0" y2="{-L3}" stroke="{ON}" stroke-width="3.4"
-                    stroke-linecap="round"/>{_joint(0, 0, 4.5, 2.2)}{_gripper(L3, sw=2.6)}
-            </g>
-          </g>
-        </g>
-      </g>
-    </g>
-  </g>"""
-
-    still = '\n  <g class="still">'
-    for t, op in ((0.0, 0.28), (0.5, 0.5), (1.0, 1.0)):
-        still += draw_pose(chain(*joint_angles(t)), op=op)
-    still += "\n  </g>"
-
-    return (f'\n  <g transform="translate({ox},{oy})">'
-            f'\n  <path d="{path}" fill="none" stroke="{ON}" stroke-opacity="0.32" '
-            f'stroke-width="1" stroke-dasharray="3 4"/>{limits}'
-            f'{_mount()}{live}{still}\n  </g>')
+def robot_image(x, y, width):
+    if not ROBOT.exists():
+        raise SystemExit("assets/ur5.png is missing — run assets/extract_robot.py first")
+    b64 = base64.b64encode(ROBOT.read_bytes()).decode("ascii")
+    h = width * ROBOT_H / ROBOT_W
+    return (f'\n  <image x="{x:.0f}" y="{y:.0f}" width="{width:.0f}" height="{h:.1f}" '
+            f'preserveAspectRatio="xMidYMid meet" '
+            f'href="data:image/png;base64,{b64}"/>')
 
 
 # ---------------------------------------------------------------------------
@@ -256,12 +151,11 @@ def pose_study(ox, oy):
 # ---------------------------------------------------------------------------
 def header():
     W, H = 1200, 280
-    c = f"  {REDUCE}"
+    c = robot_image(786, 46, 390)
     c += display(24, 142, "boelnasr", 80)
     c += micro(26, 172, "robot manipulators · kinematics · dynamics · control", op=0.72)
     c += body(26, 210, "Open-source tooling that makes the math of robot arms usable.", 16)
-    c += pose_study(1004, 220)
-    c += micro(1176, 264, "kinematic study / 3R planar", anchor="end", op=0.45)
+    c += micro(1176, 264, "UR5 / PyBullet / ManipulaPy", anchor="end", op=0.45)
     return plate(W, H, c, eyebrow="github.com/boelnasr", eyebrow_right="Germany",
                  label="boelnasr — robot manipulators, kinematics, dynamics, control")
 
@@ -424,12 +318,22 @@ def _node(x, y, r=3.4, sw=1.5, op=1.0):
 
 
 def glyph_arm(x, y):
-    """The hero mechanism at card scale. Scaled as a whole — link lengths, joint
-    radii, stroke and gripper together — so the proportions survive."""
-    k = 0.30
-    inner = _mount() + draw_pose(chain(*joint_angles(0.42)))
-    return (f'<g transform="translate({x},{y + 25}) scale({k})" '
-            f'stroke-width="1">{inner}</g>')
+    """The drafting angle-dimension mark — two rays, a swept arc, a vertex pin.
+    Rotation is what the library is about, and the rays keep it from reading as
+    a signal icon the way bare nested arcs do."""
+    vx, vy = x - 20, y + 16
+    ray = 50.0
+    a = math.radians(-52)
+    tip = (vx + ray * math.cos(a), vy + ray * math.sin(a))
+    out = (f'<path d="M{vx},{vy} L{vx + ray:.1f},{vy} M{vx},{vy} L{tip[0]:.1f},{tip[1]:.1f}" '
+           f'fill="none" stroke="{ON}" stroke-opacity="0.85" stroke-width="1.7" '
+           f'stroke-linecap="round"/>')
+    for r, op in ((15, 0.85), (23, 0.4)):
+        s0 = (vx + r, vy)
+        s1 = (vx + r * math.cos(a), vy + r * math.sin(a))
+        out += (f'<path d="M{s0[0]:.1f},{s0[1]:.1f} A{r},{r} 0 0 0 {s1[0]:.1f},{s1[1]:.1f}" '
+                f'fill="none" stroke="{ON}" stroke-opacity="{op}" stroke-width="1.5"/>')
+    return out + f'<circle cx="{vx}" cy="{vy}" r="2.8" fill="{ON}"/>'
 
 
 def glyph_net(x, y):
