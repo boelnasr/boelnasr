@@ -1,193 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250"
-     role="img" aria-label="Technology stack">
-  <defs>
-    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#122036"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="250" rx="14" fill="url(#pbg)" stroke="#1e3a5f"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="290" viewBox="0 0 1200 290"
+     role="img" aria-label="Toolbox">
+  <rect width="1200" height="290" rx="4" fill="#000000"/>
 
-  <text x="26" y="47" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#9fb3c8" letter-spacing="0.6">Languages</text>
-  <rect x="172" y="26" width="3" height="32" rx="1.5" fill="#00d3d8" opacity="0.55"/>
-  <g transform="translate(194,26)">
-    <rect width="97" height="32" rx="16.0" fill="#3776AB" fill-opacity="0.14"
-          stroke="#3776AB" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#3776AB"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">Python</text>
-  </g>
-  <g transform="translate(300,26)">
-    <rect width="57" height="32" rx="16.0" fill="#00599C" fill-opacity="0.14"
-          stroke="#00599C" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#00599C"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">C</text>
-  </g>
-  <g transform="translate(366,26)">
-    <rect width="73" height="32" rx="16.0" fill="#00599C" fill-opacity="0.14"
-          stroke="#00599C" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#00599C"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">C++</text>
-  </g>
-  <g transform="translate(448,26)">
-    <rect width="97" height="32" rx="16.0" fill="#FF6F00" fill-opacity="0.14"
-          stroke="#FF6F00" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#FF6F00"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">MATLAB</text>
-  </g>
-  <g transform="translate(555,26)">
-    <rect width="89" height="32" rx="16.0" fill="#0f9d58" fill-opacity="0.14"
-          stroke="#0f9d58" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#0f9d58"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">CMake</text>
-  </g>
-  <text x="26" y="101" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#9fb3c8" letter-spacing="0.6">Robotics</text>
-  <rect x="172" y="80" width="3" height="32" rx="1.5" fill="#00d3d8" opacity="0.55"/>
-  <g transform="translate(194,80)">
-    <rect width="146" height="32" rx="16.0" fill="#22A6F2" fill-opacity="0.14"
-          stroke="#22A6F2" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#22A6F2"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">ROS 2 Humble</text>
-  </g>
-  <g transform="translate(349,80)">
-    <rect width="113" height="32" rx="16.0" fill="#0A6EBD" fill-opacity="0.14"
-          stroke="#0A6EBD" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#0A6EBD"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">MoveIt 2</text>
-  </g>
-  <g transform="translate(471,80)">
-    <rect width="113" height="32" rx="16.0" fill="#EE4C2C" fill-opacity="0.14"
-          stroke="#EE4C2C" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#EE4C2C"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">PyBullet</text>
-  </g>
-  <g transform="translate(593,80)">
-    <rect width="146" height="32" rx="16.0" fill="#a855f7" fill-opacity="0.14"
-          stroke="#a855f7" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#a855f7"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">URDF / xacro</text>
-  </g>
-  <g transform="translate(748,80)">
-    <rect width="138" height="32" rx="16.0" fill="#1B7F3B" fill-opacity="0.14"
-          stroke="#1B7F3B" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#1B7F3B"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">CoppeliaSim</text>
-  </g>
-  <g transform="translate(895,80)">
-    <rect width="210" height="32" rx="16.0" fill="#00d3d8" fill-opacity="0.14"
-          stroke="#00d3d8" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#00d3d8"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">Screw theory / SE(3)</text>
-  </g>
-  <text x="26" y="155" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#9fb3c8" letter-spacing="0.6">ML &amp; numerical</text>
-  <rect x="172" y="134" width="3" height="32" rx="1.5" fill="#00d3d8" opacity="0.55"/>
-  <g transform="translate(194,134)">
-    <rect width="105" height="32" rx="16.0" fill="#EE4C2C" fill-opacity="0.14"
-          stroke="#EE4C2C" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#EE4C2C"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">PyTorch</text>
-  </g>
-  <g transform="translate(308,134)">
-    <rect width="73" height="32" rx="16.0" fill="#B24BF3" fill-opacity="0.14"
-          stroke="#B24BF3" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#B24BF3"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">JAX</text>
-  </g>
-  <g transform="translate(390,134)">
-    <rect width="146" height="32" rx="16.0" fill="#76B900" fill-opacity="0.14"
-          stroke="#76B900" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#76B900"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">CUDA / Numba</text>
-  </g>
-  <g transform="translate(545,134)">
-    <rect width="81" height="32" rx="16.0" fill="#26a69a" fill-opacity="0.14"
-          stroke="#26a69a" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#26a69a"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">CuPy</text>
-  </g>
-  <g transform="translate(635,134)">
-    <rect width="89" height="32" rx="16.0" fill="#4d77cf" fill-opacity="0.14"
-          stroke="#4d77cf" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#4d77cf"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">NumPy</text>
-  </g>
-  <g transform="translate(734,134)">
-    <rect width="89" height="32" rx="16.0" fill="#8CAAE6" fill-opacity="0.14"
-          stroke="#8CAAE6" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#8CAAE6"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">SciPy</text>
-  </g>
-  <g transform="translate(832,134)">
-    <rect width="146" height="32" rx="16.0" fill="#F7931E" fill-opacity="0.14"
-          stroke="#F7931E" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#F7931E"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">scikit-learn</text>
-  </g>
-  <g transform="translate(986,134)">
-    <rect width="154" height="32" rx="16.0" fill="#5C3EE8" fill-opacity="0.14"
-          stroke="#5C3EE8" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#5C3EE8"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">OpenCV + YOLO</text>
-  </g>
-  <text x="26" y="209" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#9fb3c8" letter-spacing="0.6">Engineering</text>
-  <rect x="172" y="188" width="3" height="32" rx="1.5" fill="#00d3d8" opacity="0.55"/>
-  <g transform="translate(194,188)">
-    <rect width="97" height="32" rx="16.0" fill="#0A9EDC" fill-opacity="0.14"
-          stroke="#0A9EDC" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#0A9EDC"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">pytest</text>
-  </g>
-  <g transform="translate(300,188)">
-    <rect width="162" height="32" rx="16.0" fill="#2088FF" fill-opacity="0.14"
-          stroke="#2088FF" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#2088FF"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">GitHub Actions</text>
-  </g>
-  <g transform="translate(471,188)">
-    <rect width="146" height="32" rx="16.0" fill="#8CA1AF" fill-opacity="0.14"
-          stroke="#8CA1AF" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#8CA1AF"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">Sphinx / RTD</text>
-  </g>
-  <g transform="translate(626,188)">
-    <rect width="97" height="32" rx="16.0" fill="#2496ED" fill-opacity="0.14"
-          stroke="#2496ED" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#2496ED"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">Docker</text>
-  </g>
-  <g transform="translate(732,188)">
-    <rect width="89" height="32" rx="16.0" fill="#e3b341" fill-opacity="0.14"
-          stroke="#e3b341" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#e3b341"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">Linux</text>
-  </g>
-  <g transform="translate(830,188)">
-    <rect width="154" height="32" rx="16.0" fill="#3775A9" fill-opacity="0.14"
-          stroke="#3775A9" stroke-opacity="0.55"/>
-    <circle cx="16" cy="16.0" r="4.5" fill="#3775A9"/>
-    <text x="30" y="21" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14"
-          font-weight="600" fill="#e6edf3">PyPI releases</text>
-  </g>
+  <text x="24" y="30" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.62" letter-spacing="0.96" text-anchor="start">TOOLBOX</text>
+
+  <text x="1176" y="30" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.62" letter-spacing="0.96" text-anchor="end">INDEX</text>
+
+  <text x="24" y="77" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.55" letter-spacing="0.96" text-anchor="start">LANGUAGES</text>
+  <text x="200" y="76" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">Python</text>
+  <text x="266.4" y="76" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="283" y="76" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">C</text>
+  <text x="310.0" y="76" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="327" y="76" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">C++</text>
+  <text x="369.9" y="76" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="387" y="76" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">MATLAB</text>
+  <text x="465.4" y="76" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="482" y="76" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">CMake</text>
+  <line x1="24" y1="102" x2="1176" y2="102" stroke="#3a3a3f" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="24" y="127" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.55" letter-spacing="0.96" text-anchor="start">ROBOTICS</text>
+  <text x="200" y="126" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">ROS 2 Humble</text>
+  <text x="322.3" y="126" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="339" y="126" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">MoveIt 2</text>
+  <text x="421.4" y="126" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="438" y="126" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">PyBullet</text>
+  <text x="516.3" y="126" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="533" y="126" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">URDF / xacro</text>
+  <text x="640.6" y="126" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="658" y="126" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">CoppeliaSim</text>
+  <text x="762.4" y="126" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="779" y="126" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">Screw theory / SE(3)</text>
+  <line x1="24" y1="152" x2="1176" y2="152" stroke="#3a3a3f" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="24" y="177" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.55" letter-spacing="0.96" text-anchor="start">NUMERICAL</text>
+  <text x="200" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">NumPy</text>
+  <text x="268.4" y="176" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="285" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">SciPy</text>
+  <text x="342.7" y="176" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="360" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">CUDA / Numba</text>
+  <text x="482.1" y="176" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="499" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">CuPy</text>
+  <text x="551.6" y="176" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="569" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">PyTorch</text>
+  <text x="645.1" y="176" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="662" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">JAX</text>
+  <text x="709.3" y="176" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="726" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">scikit-learn</text>
+  <text x="824.4" y="176" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="841" y="176" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">OpenCV / YOLO</text>
+  <line x1="24" y1="202" x2="1176" y2="202" stroke="#3a3a3f" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="24" y="227" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.55" letter-spacing="0.96" text-anchor="start">ENGINEERING</text>
+  <text x="200" y="226" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">pytest</text>
+  <text x="261.4" y="226" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="278" y="226" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="#ffffff" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">GitHub Actions</text>
+  <text x="402.2" y="226" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="419" y="226" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">Sphinx / RTD</text>
+  <text x="526.4" y="226" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="543" y="226" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">Docker</text>
+  <text x="607.5" y="226" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="624" y="226" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">Linux</text>
+  <text x="680.4" y="226" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" fill="#3a3a3f">&#183;</text>
+  <text x="697" y="226" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="0.6" letter-spacing="0.32" text-anchor="start">PyPI releases</text>
+  <text x="24" y="270" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="11" fill="#f0f0fa" fill-opacity="0.4" letter-spacing="0.96" text-anchor="start">BOLD MARKS WHAT THE WORK IS BUILT ON</text>
+  <rect x="0.5" y="0.5" width="1199" height="289" rx="4" fill="none"
+        stroke="#3a3a3f"/>
 </svg>

@@ -1,104 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="58" viewBox="0 0 1100 58"
-     role="img" aria-label="Screw theory, from first principles. Kinematics → Dynamics → Planning → Control. Differentiable robotics: NumPy · CuPy · PyTorch · JAX. Physics-informed networks for robot motion. CAD → URDF → ROS 2, end to end.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="52" viewBox="0 0 1200 52"
+     role="img" aria-label="screw theory, from first principles; kinematics / dynamics / planning / control; differentiable on numpy, cupy, pytorch, jax; physics-informed networks for robot motion; cad / urdf / ros 2, end to end">
+  <rect width="1200" height="52" rx="4" fill="#0a0a0a"/>
 
-  <defs>
-    <clipPath id="c0">
-      <rect x="322.8" y="0" width="0" height="58">
-        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
-          keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;0;454.4;454.4;454.4;454.4"/>
-      </rect>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#c0)" opacity="0">
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;1;1;1;0;0"/>
-    <text x="322.8" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
-          fill="#00d3d8">Screw theory, from first principles.</text>
+
+  <style>@media (prefers-reduced-motion:reduce){.motion{display:none}.still{display:block}}.still{display:none}</style>
+  <g class="still">
+  <text x="410" y="33" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="17" fill="#f0f0fa" fill-opacity="0.9" letter-spacing="0.96" text-anchor="start">SCREW THEORY, FROM FIRST PRINCIPLES</text></g>
+  <g class="motion">
+    <defs><clipPath id="c0"><rect x="409.8" y="0" width="0" height="52">
+      <animate attributeName="width" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.0000;0.0840;0.1940;0.2000;1"
+        values="0;0;380.4;380.4;380.4;380.4"/></rect></clipPath></defs>
+    <g clip-path="url(#c0)" opacity="0">
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;1;1;1;0;0"/>
+  <text x="410" y="33" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="17" fill="#f0f0fa" fill-opacity="0.9" letter-spacing="0.96" text-anchor="start">SCREW THEORY, FROM FIRST PRINCIPLES</text>
+    </g>
+    <rect y="20" width="11" height="2" fill="#ffffff" opacity="0">
+      <animate attributeName="x" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.0000;0.0840;0.1940;0.2000;1"
+        values="409.8;409.8;794.2;794.2;794.2;794.2"/>
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;1;1;1;0;0"/>
+    </rect>
+    <defs><clipPath id="c1"><rect x="381.3" y="0" width="0" height="52">
+      <animate attributeName="width" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.2000;0.2840;0.3940;0.4000;1"
+        values="0;0;437.5;437.5;437.5;437.5"/></rect></clipPath></defs>
+    <g clip-path="url(#c1)" opacity="0">
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;1;1;1;0;0"/>
+  <text x="381" y="33" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="17" fill="#f0f0fa" fill-opacity="0.9" letter-spacing="0.96" text-anchor="start">KINEMATICS / DYNAMICS / PLANNING / CONTROL</text>
+    </g>
+    <rect y="20" width="11" height="2" fill="#ffffff" opacity="0">
+      <animate attributeName="x" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.2000;0.2840;0.3940;0.4000;1"
+        values="381.3;381.3;822.7;822.7;822.7;822.7"/>
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;1;1;1;0;0"/>
+    </rect>
+    <defs><clipPath id="c2"><rect x="369.8" y="0" width="0" height="52">
+      <animate attributeName="width" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.4000;0.4840;0.5940;0.6000;1"
+        values="0;0;460.5;460.5;460.5;460.5"/></rect></clipPath></defs>
+    <g clip-path="url(#c2)" opacity="0">
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;1;1;1;0;0"/>
+  <text x="370" y="33" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="17" fill="#f0f0fa" fill-opacity="0.9" letter-spacing="0.96" text-anchor="start">DIFFERENTIABLE ON NUMPY, CUPY, PYTORCH, JAX</text>
+    </g>
+    <rect y="20" width="11" height="2" fill="#ffffff" opacity="0">
+      <animate attributeName="x" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.4000;0.4840;0.5940;0.6000;1"
+        values="369.8;369.8;834.2;834.2;834.2;834.2"/>
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;1;1;1;0;0"/>
+    </rect>
+    <defs><clipPath id="c3"><rect x="364.7" y="0" width="0" height="52">
+      <animate attributeName="width" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.6000;0.6840;0.7940;0.8000;1"
+        values="0;0;470.6;470.6;470.6;470.6"/></rect></clipPath></defs>
+    <g clip-path="url(#c3)" opacity="0">
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;1;1;1;0;0"/>
+  <text x="365" y="33" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="17" fill="#f0f0fa" fill-opacity="0.9" letter-spacing="0.96" text-anchor="start">PHYSICS-INFORMED NETWORKS FOR ROBOT MOTION</text>
+    </g>
+    <rect y="20" width="11" height="2" fill="#ffffff" opacity="0">
+      <animate attributeName="x" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.6000;0.6840;0.7940;0.8000;1"
+        values="364.7;364.7;839.3;839.3;839.3;839.3"/>
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;1;1;1;0;0"/>
+    </rect>
+    <defs><clipPath id="c4"><rect x="451.1" y="0" width="0" height="52">
+      <animate attributeName="width" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.8000;0.8840;0.9940;1.0000;1"
+        values="0;0;297.9;297.9;297.9;297.9"/></rect></clipPath></defs>
+    <g clip-path="url(#c4)" opacity="0">
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;1;1;1;0;0"/>
+  <text x="451" y="33" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="17" fill="#f0f0fa" fill-opacity="0.9" letter-spacing="0.96" text-anchor="start">CAD / URDF / ROS 2, END TO END</text>
+    </g>
+    <rect y="20" width="11" height="2" fill="#ffffff" opacity="0">
+      <animate attributeName="x" dur="17.0s" repeatCount="indefinite" keyTimes="0;0.8000;0.8840;0.9940;1.0000;1"
+        values="451.1;451.1;753.0;753.0;753.0;753.0"/>
+      <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+        keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;1;1;1;0;0"/>
+    </rect>
   </g>
-  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
-    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="322.8;322.8;777.2;777.2;777.2;777.2"/>
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;1;1;1;0;0"/>
-  </rect>
-  <defs>
-    <clipPath id="c1">
-      <rect x="278.6" y="0" width="0" height="58">
-        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
-          keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;0;542.7;542.7;542.7;542.7"/>
-      </rect>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#c1)" opacity="0">
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;1;1;1;0;0"/>
-    <text x="278.6" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
-          fill="#00d3d8">Kinematics → Dynamics → Planning → Control.</text>
-  </g>
-  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
-    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="278.6;278.6;821.4;821.4;821.4;821.4"/>
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;1;1;1;0;0"/>
-  </rect>
-  <defs>
-    <clipPath id="c2">
-      <rect x="209.2" y="0" width="0" height="58">
-        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
-          keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;0;681.5;681.5;681.5;681.5"/>
-      </rect>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#c2)" opacity="0">
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;1;1;1;0;0"/>
-    <text x="209.2" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
-          fill="#00d3d8">Differentiable robotics: NumPy · CuPy · PyTorch · JAX.</text>
-  </g>
-  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
-    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="209.2;209.2;890.8;890.8;890.8;890.8"/>
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;1;1;1;0;0"/>
-  </rect>
-  <defs>
-    <clipPath id="c3">
-      <rect x="278.6" y="0" width="0" height="58">
-        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
-          keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;0;542.7;542.7;542.7;542.7"/>
-      </rect>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#c3)" opacity="0">
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;1;1;1;0;0"/>
-    <text x="278.6" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
-          fill="#00d3d8">Physics-informed networks for robot motion.</text>
-  </g>
-  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
-    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="278.6;278.6;821.4;821.4;821.4;821.4"/>
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;1;1;1;0;0"/>
-  </rect>
-  <defs>
-    <clipPath id="c4">
-      <rect x="354.4" y="0" width="0" height="58">
-        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
-          keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;0;391.3;391.3;391.3;391.3"/>
-      </rect>
-    </clipPath>
-  </defs>
-  <g clip-path="url(#c4)" opacity="0">
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;1;1;1;0;0"/>
-    <text x="354.4" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
-          fill="#00d3d8">CAD → URDF → ROS 2, end to end.</text>
-  </g>
-  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
-    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="354.4;354.4;745.6;745.6;745.6;745.6"/>
-    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
-      keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;1;1;1;0;0"/>
-  </rect>
+  <rect x="0.5" y="0.5" width="1199" height="51" rx="4" fill="none"
+        stroke="#3a3a3f"/>
 </svg>

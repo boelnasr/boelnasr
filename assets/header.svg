@@ -1,86 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250"
-     role="img" aria-label="boelnasr — robotics, manipulator dynamics, differentiable simulation">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="55%" stop-color="#122036"/>
-      <stop offset="100%" stop-color="#0d2a44"/>
-    </linearGradient>
-    <linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="60%" stop-color="#00d3d8"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
-    </linearGradient>
-    <clipPath id="round"><rect width="1200" height="250" rx="16"/></clipPath>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260"
+     role="img" aria-label="boelnasr — robot manipulators, kinematics, dynamics, control">
+  <rect width="1200" height="260" rx="4" fill="#000000"/>
 
-  <g clip-path="url(#round)">
-    <rect width="1200" height="250" fill="url(#bg)"/>
-    <g opacity="0.5">
-      <circle cx="120" cy="52" r="1.6" fill="#00d3d8">
-        <animate attributeName="opacity" values="0.2;1;0.2" dur="3.5s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="330" cy="34" r="1.4" fill="#3b82f6">
-        <animate attributeName="opacity" values="1;0.2;1" dur="4.2s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="880" cy="46" r="1.5" fill="#a855f7">
-        <animate attributeName="opacity" values="0.3;1;0.3" dur="5s" repeatCount="indefinite"/>
-      </circle>
-    </g>
+  <text x="24" y="30" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.62" letter-spacing="0.96" text-anchor="start">GITHUB.COM/BOELNASR</text>
 
-  <g opacity="0.16" transform="translate(0,118)">
-    <path d="M0,60 Q100,34 200,60 Q300,86 400,60 Q500,34 600,60 Q700,86 800,60 Q900,34 1000,60 Q1100,86 1200,60 Q1300,34 1400,60 Q1500,86 1600,60 L1600,210 L0,210 Z" fill="#3b82f6">
-      <animateTransform attributeName="transform" type="translate"
-        values="0,0; -400,0" dur="14s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  <g opacity="0.22" transform="translate(0,132)">
-    <path d="M0,60 Q100,34 200,60 Q300,86 400,60 Q500,34 600,60 Q700,86 800,60 Q900,34 1000,60 Q1100,86 1200,60 Q1300,34 1400,60 Q1500,86 1600,60 L1600,210 L0,210 Z" fill="#00d3d8">
-      <animateTransform attributeName="transform" type="translate"
-        values="0,0; -400,0" dur="10s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  <g opacity="0.3" transform="translate(0,146)">
-    <path d="M0,60 Q100,34 200,60 Q300,86 400,60 Q500,34 600,60 Q700,86 800,60 Q900,34 1000,60 Q1100,86 1200,60 Q1300,34 1400,60 Q1500,86 1600,60 L1600,210 L0,210 Z" fill="#00d3d8">
-      <animateTransform attributeName="transform" type="translate"
-        values="0,0; -400,0" dur="7s" repeatCount="indefinite"/>
-    </path>
-  </g>
+  <text x="1176" y="30" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.62" letter-spacing="0.96" text-anchor="end">GERMANY</text>
+  <style>@media (prefers-reduced-motion:reduce){.motion{display:none}.still{display:block}}.still{display:none}</style>
+  <text x="24" y="132" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="80" font-weight="700" fill="#ffffff" letter-spacing="1.60" text-anchor="start">BOELNASR</text>
+  <text x="26" y="162" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.72" letter-spacing="0.96" text-anchor="start">ROBOT MANIPULATORS · KINEMATICS · DYNAMICS · CONTROL</text>
+  <text x="26" y="200" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="400" fill="#f0f0fa" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">Open-source tooling that makes the math of robot arms usable.</text>
+  <path d="M919.7,98.2 A170.0,170.0 0 0 1 1172.3,98.2" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 5"/>
+  <path d="M1046.0,212.0 L990.8,156.8 L1006.9,97.0 L1029.9,77.7" fill="none" stroke="#ffffff" stroke-opacity="0.100" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1046.0,212.0 L1002.7,147.1 L1025.1,89.4 L1049.1,71.4" fill="none" stroke="#ffffff" stroke-opacity="0.125" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1046.0,212.0 L1016.2,139.9 L1044.8,84.9 L1069.7,68.3" fill="none" stroke="#ffffff" stroke-opacity="0.150" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1046.0,212.0 L1030.8,135.5 L1065.2,83.9 L1091.0,68.7" fill="none" stroke="#ffffff" stroke-opacity="0.175" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1046.0,212.0 L1046.0,134.0 L1085.9,86.5 L1112.5,72.7" fill="none" stroke="#ffffff" stroke-opacity="0.200" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1046.0,212.0 L1061.2,135.5 L1106.0,92.6 L1133.3,80.2" fill="none" stroke="#ffffff" stroke-opacity="0.225" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1046.0,212.0 L1075.8,139.9 L1125.0,102.2 L1153.0,91.3" fill="none" stroke="#ffffff" stroke-opacity="0.250" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1046.0,212.0 L1089.3,147.1 L1142.3,115.0 L1170.9,105.6" fill="none" stroke="#ffffff" stroke-opacity="0.275" stroke-width="2.4" stroke-linecap="round"/>
+  <path id="trace" d="M1029.9,77.7 L1049.1,71.4 L1069.7,68.3 L1091.0,68.7 L1112.5,72.7 L1133.3,80.2 L1153.0,91.3 L1170.9,105.6 L1186.3,122.9" fill="none" stroke="#ffffff" stroke-opacity="0.4"
+        stroke-width="1" stroke-dasharray="2 4"/>
+  <path d="M1046.0,212.0 L1101.2,156.8 L1157.3,130.6 L1186.3,122.9" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
 
-  <g transform="translate(1042,196) scale(1.18)" stroke="#00d3d8" stroke-width="6.5"
-     stroke-linecap="round" fill="none" opacity="0.92">
-    <rect x="-30" y="4" width="60" height="10" rx="5" fill="#3b82f6" stroke="none" opacity="0.75"/>
-    <g>
-      <animateTransform attributeName="transform" type="rotate"
-        values="-18;16;-18" dur="6s" repeatCount="indefinite" calcMode="spline"
-        keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-      <line x1="0" y1="0" x2="0" y2="-62"/>
-      <circle cx="0" cy="0" r="8" fill="#0b1220" stroke="#00d3d8" stroke-width="4"/>
-      <g transform="translate(0,-62)">
-        <animateTransform attributeName="transform" type="rotate"
-          values="34;-30;34" dur="6s" repeatCount="indefinite" calcMode="spline"
-          keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
-          additive="sum"/>
-        <line x1="0" y1="0" x2="0" y2="-50"/>
-        <circle cx="0" cy="0" r="7" fill="#0b1220" stroke="#00d3d8" stroke-width="4"/>
-        <g transform="translate(0,-50)">
-          <animateTransform attributeName="transform" type="rotate"
-            values="-26;30;-26" dur="6s" repeatCount="indefinite" calcMode="spline"
-            keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" additive="sum"/>
-          <line x1="0" y1="0" x2="0" y2="-30"/>
-          <circle cx="0" cy="0" r="6" fill="#0b1220" stroke="#00d3d8" stroke-width="4"/>
-          <path d="M-9,-30 L-9,-42 M9,-30 L9,-42" stroke-width="6"/>
-        </g>
-      </g>
-    </g>
-  </g>
-    <text x="64" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="62" font-weight="800"
-          fill="url(#ttl)" letter-spacing="-1.5">boelnasr</text>
-    <text x="66" y="146" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="16" fill="#9fb3c8"
-          letter-spacing="1.4">ROBOTICS &#183; MANIPULATOR DYNAMICS &#183; DIFFERENTIABLE SIMULATION</text>
-    <rect x="66" y="164" width="300" height="3" rx="1.5" fill="url(#ttl)" opacity="0.9">
-      <animate attributeName="opacity" values="0.45;1;0.45" dur="4s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  <rect x="0.5" y="0.5" width="1199" height="249" rx="16" fill="none" stroke="#1e3a5f"/>
+  <circle cx="1046.0" cy="212.0" r="5.5" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="1101.2" cy="156.8" r="4.5" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="1157.3" cy="130.6" r="4.5" fill="#000000" stroke="#ffffff" stroke-width="2"/>
+  <rect x="1020" y="211" width="52" height="6" rx="1" fill="#ffffff"
+        fill-opacity="0.5"/>
+  <circle class="still" cx="1186.3" cy="122.9" r="4" fill="#ffffff"/>
+  <circle class="motion" r="4" fill="#ffffff">
+    <animateMotion dur="6s" repeatCount="indefinite" calcMode="linear"
+      keyPoints="0;1;0" keyTimes="0;0.5;1"><mpath href="#trace"/></animateMotion>
+  </circle>
+  <text x="1176" y="244" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.45" letter-spacing="0.96" text-anchor="end">KINEMATIC STUDY / 3R PLANAR</text>
+  <rect x="0.5" y="0.5" width="1199" height="259" rx="4" fill="none"
+        stroke="#3a3a3f"/>
 </svg>

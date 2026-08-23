@@ -1,36 +1,29 @@
 <div align="center">
 
-<img src="assets/header.svg" width="100%" alt="boelnasr — robotics, manipulator dynamics, differentiable simulation"/>
+<img src="assets/header.svg" width="100%" alt="boelnasr — robot manipulators, kinematics, dynamics, control"/>
 
-<img src="assets/typing.svg" width="92%" alt="Screw theory, from first principles. Kinematics to dynamics to planning to control. Differentiable robotics on NumPy, CuPy, PyTorch, JAX. Physics-informed networks for robot motion. CAD to URDF to ROS 2, end to end."/>
+<img src="assets/typing.svg" width="100%" alt="Screw theory, from first principles. Kinematics, dynamics, planning, control. Differentiable on NumPy, CuPy, PyTorch, JAX. Physics-informed networks for robot motion. CAD, URDF, ROS 2, end to end."/>
 
 </div>
 
-<img src="https://raw.githubusercontent.com/boelnasr/ManipulaPy/main/docs/source/_static/gifs/ur5_pick_motion.gif" align="right" width="360" alt="UR5 executing a quintic-timed reach trajectory in PyBullet"/>
+<img src="https://raw.githubusercontent.com/boelnasr/ManipulaPy/main/docs/source/_static/gifs/ur5_pick_motion.gif" align="right" width="380" alt="UR5 executing a quintic-timed reach trajectory in PyBullet"/>
 
 ## About
 
-I build **open-source tooling that makes the math of robot arms usable** — fast, differentiable, and reproducible. Most of my work lives in one place: [**ManipulaPy**](https://github.com/boelnasr/ManipulaPy), a full manipulator stack, and the projects that grew out of it.
+I build open-source tooling that makes the math of robot arms usable — fast, differentiable, and reproducible. Most of it grows out of one project: [**ManipulaPy**](https://github.com/boelnasr/ManipulaPy), a full manipulator stack, and the research and tools built on top of it.
 
-```yaml
-focus:      manipulator kinematics · dynamics · motion planning · control
-approach:   first principles, not black-box wrappers
-stack:      Python · C/C++ · CUDA · ROS 2 · PyTorch/JAX
-currently:  differentiable backends · CAD→URDF automation · visual servoing
-open to:    swarm robotics · motion planning · differentiable simulation
-reach me:   aboelnasr1997@gmail.com
-```
+Classical solvers handle physical constraints by construction. Learned models trade a per-query solve for a one-time training cost. I work on both, and on the tooling that gets a robot from a CAD file to a running ROS 2 node.
 
 <br clear="right"/>
 
-|  | What that means in practice |
-|:--:|:--|
-| 🦾 | **Manipulators end to end** — screw-theory kinematics, rigid-body dynamics, trajectory planning, and control implemented from scratch |
-| ⚡ | **Differentiable & GPU-accelerated** — the same math across four array backends, so `∂FK/∂θ` comes from autodiff, not finite differences |
-| 🧠 | **Learning for motion** — physics-informed networks and multi-agent RL for inverse kinematics, dynamics, and trajectory generation |
-| 🔧 | **Closing the loop to ROS 2** — CAD assemblies → URDF packages, MoveIt 2 integration, PyBullet simulation, stereo-vision perception |
+| | |
+|:--|:--|
+| **Manipulators end to end** | Screw-theory kinematics, rigid-body dynamics, trajectory planning, and control implemented from first principles |
+| **Differentiable and GPU-accelerated** | The same math across four array backends, so `∂FK/∂θ` comes from autodiff rather than finite differences |
+| **Learning for motion** | Physics-informed networks and multi-agent RL for inverse kinematics, dynamics, and trajectory generation |
+| **Closing the loop to ROS 2** | CAD assemblies to URDF packages, MoveIt 2 integration, PyBullet simulation, stereo-vision perception |
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+<img src="assets/rule.svg" width="100%" alt=""/>
 
 ## Featured projects
 
@@ -44,31 +37,31 @@ reach me:   aboelnasr1997@gmail.com
 </div>
 
 <details open>
-<summary><b>🏆 &nbsp;ManipulaPy — the full manipulator stack, one API</b></summary>
+<summary><b>ManipulaPy — the full manipulator stack, one API</b></summary>
 <br>
 
 > [`boelnasr/ManipulaPy`](https://github.com/boelnasr/ManipulaPy) · [PyPI](https://pypi.org/project/ManipulaPy/) · [Documentation](https://manipulapy.readthedocs.io/) · paper under review at [JOSS](https://joss.theoj.org/)
 
-Kinematics, dynamics, control, planning, simulation, and perception all share the same `SerialManipulator` / `ManipulatorDynamics` objects — one consistent API instead of six libraries glued together.
+Kinematics, dynamics, control, planning, simulation, and perception all share the same `SerialManipulator` and `ManipulatorDynamics` objects — one consistent API instead of six libraries glued together.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Solvers &amp; control**
+**Solvers and control**
 
 - Inverse kinematics — damped least-squares, SQP, TRAC-IK, and a multi-start robust solve behind one interface
 - Control suite — PID, computed-torque, adaptive, robust, Kalman filtering, Ziegler–Nichols auto-tuning
-- Singularity &amp; manipulability analysis, Monte-Carlo workspaces, potential-field planning
+- Singularity and manipulability analysis, Monte-Carlo workspaces, potential-field planning
 
 </td>
 <td width="50%" valign="top">
 
 **Engineering**
 
-- CUDA kernels that auto-engage on problem size — **40×+** trajectories, **100×+** inverse dynamics
+- CUDA kernels that engage on problem size — 40×+ on trajectories, 100×+ on inverse dynamics
 - Native NumPy 2.0 URDF parser with `package://` and ROS package discovery
-- **25 bundled robots** — UR · Fanuc · KUKA · Kinova · Franka · UFactory · Robotiq · ABB
+- 25 bundled robots — UR, Fanuc, KUKA, Kinova, Franka, UFactory, Robotiq, ABB
 - CI across Python 3.9–3.12, coverage reporting, layered zero-dependency core
 
 </td>
@@ -82,56 +75,56 @@ Kinematics, dynamics, control, planning, simulation, and perception all share th
 <img width="24%" src="https://raw.githubusercontent.com/boelnasr/ManipulaPy/main/docs/source/_static/gifs/ee_path.gif" alt="End-effector path"/>
 <img width="24%" src="https://raw.githubusercontent.com/boelnasr/ManipulaPy/main/docs/source/_static/gifs/workspace.gif" alt="Monte-Carlo reachable workspace"/>
 
-<sub><b>Pick &amp; place</b> · <b>Trajectory planning</b> · <b>Forward kinematics</b> · <b>Workspace analysis</b> — every frame rendered from the live API</sub>
+<sub>Pick and place · Trajectory planning · Forward kinematics · Workspace analysis — every frame rendered from the live API</sub>
 
 </div>
 
 </details>
 
 <details open>
-<summary><b>🧠 &nbsp;manipulapy-pinn — physics-informed networks for manipulators</b></summary>
+<summary><b>manipulapy-pinn — physics-informed networks for manipulators</b></summary>
 <br>
 
-> [`boelnasr/manipulapy-pinn`](https://github.com/boelnasr/manipulapy-pinn) · `Python` · `PyTorch`
+> [`boelnasr/manipulapy-pinn`](https://github.com/boelnasr/manipulapy-pinn) · Python · PyTorch
 
-ManipulaPy is the ground truth for **every** physics term — no hand-derived approximations anywhere in the loss functions.
+ManipulaPy is the ground truth for every physics term — no hand-derived approximations anywhere in the loss functions.
 
 | Task | What it learns | Physics signal |
 |:--|:--|:--|
 | **Forward dynamics** | q̈ = f<sub>θ</sub>(q, q̇, τ) | Equation-of-motion residual against true M(q), C(q,q̇), g(q) |
-| **Inverse kinematics** | q = h<sub>θ</sub>(target pose) | FK residual differentiated *live* through ManipulaPy's forward kinematics |
+| **Inverse kinematics** | q = h<sub>θ</sub>(target pose) | FK residual differentiated live through ManipulaPy's forward kinematics |
 | **Trajectory** | q<sub>θ</sub>(t), a whole trajectory | EOM residual through a trained dynamics surrogate, collocation-style |
 
-Trades a per-query iterative solve for a one-time training cost and instant, differentiable inference — with a benchmark script that reports the trade-off honestly rather than claiming the PINN "wins".
+Trades a per-query iterative solve for a one-time training cost and instant, differentiable inference — with a benchmark script that reports the trade-off honestly rather than claiming the PINN wins.
 
 </details>
 
 <details open>
-<summary><b>🔩 &nbsp;cad2urdf — CAD assemblies → ROS 2 packages</b></summary>
+<summary><b>cad2urdf — CAD assemblies to ROS 2 packages</b></summary>
 <br>
 
 > [`boelnasr/CAD_TO_URDF`](https://github.com/boelnasr/CAD_TO_URDF) · v1.0.0 · 385 tests green
 
-Takes STL/OBJ plus a YAML joint description — or reads a **STEP/IGES assembly's** named parts, poses, and conservative joint hypotheses directly — and emits a complete `ament_cmake` package: URDF, meshes, `package.xml`, `CMakeLists.txt`, launch file, RViz config. Inertia is auto-computed from mesh geometry against a material density and validated through ManipulaPy's URDF parser.
+Takes STL/OBJ plus a YAML joint description — or reads a STEP/IGES assembly's named parts, poses, and conservative joint hypotheses directly — and emits a complete `ament_cmake` package: URDF, meshes, `package.xml`, `CMakeLists.txt`, launch file, RViz config. Inertia is computed from mesh geometry against a material density and validated through ManipulaPy's URDF parser.
 
-Three front-ends over the same core: a **CLI**, a **PyQt6/VTK GUI** with an interactive joint editor, and an **MCP server**.
+Three front-ends over the same core: a CLI, a PyQt6/VTK GUI with an interactive joint editor, and an MCP server.
 
 </details>
 
 <details>
-<summary><b>🕹️ &nbsp;IK_RL · ManipulaPy-ROS · CFRP_NASA_regression</b></summary>
+<summary><b>IK_RL · ManipulaPy-ROS · CFRP_NASA_regression</b></summary>
 <br>
 
-**[IK_RL](https://github.com/boelnasr/IK_RL)** · `PyTorch` `PyBullet` — **Multi-agent PPO for inverse kinematics**: one actor per joint with a centralized critic, trained on a KUKA IIWA. Implements GAE, per-joint learning rates and clip parameters, dynamic difficulty adjustment during training, and best-model checkpointing on joint-error performance.
+**[IK_RL](https://github.com/boelnasr/IK_RL)** · PyTorch, PyBullet — Multi-agent PPO for inverse kinematics: one actor per joint with a centralized critic, trained on a KUKA IIWA. Implements GAE, per-joint learning rates and clip parameters, dynamic difficulty adjustment during training, and best-model checkpointing on joint-error performance.
 
-**[ManipulaPy-ROS](https://github.com/boelnasr/ManipulaPy-ROS)** · `ROS 2 Humble` `MoveIt 2` — MoveIt 2-style integration exposing ManipulaPy's kinematics, dynamics, and manipulability analysis as reusable ROS 2 components, including a `kinematics::KinematicsBase` plugin so ManipulaPy can serve as MoveIt 2's IK provider. *(Design phase; scaffolding public.)*
+**[ManipulaPy-ROS](https://github.com/boelnasr/ManipulaPy-ROS)** · ROS 2 Humble, MoveIt 2 — MoveIt 2-style integration exposing ManipulaPy's kinematics, dynamics, and manipulability analysis as reusable ROS 2 components, including a `kinematics::KinematicsBase` plugin so ManipulaPy can serve as MoveIt 2's IK provider. *(Design phase; scaffolding public.)*
 
-**[CFRP_NASA_regression](https://github.com/boelnasr/CFRP_NASA_regression)** · `MATLAB` — Neural-network regression on NASA carbon-fibre composite fatigue data to recover **S–N curves and remaining useful life** per layup, with a dedicated script for fit quality and overfitting diagnostics.
+**[CFRP_NASA_regression](https://github.com/boelnasr/CFRP_NASA_regression)** · MATLAB — Neural-network regression on NASA carbon-fibre composite fatigue data to recover S–N curves and remaining useful life per layup, with a dedicated script for fit quality and overfitting diagnostics.
 
 </details>
 
 <details>
-<summary><b>📚 &nbsp;More work</b></summary>
+<summary><b>More work</b></summary>
 <br>
 
 - **[Moder_Robotics_CW](https://github.com/boelnasr/Moder_Robotics_CW)** — Modern Robotics coursework: screw theory, kinematics, and mobile-manipulation control in Python
@@ -142,37 +135,36 @@ Three front-ends over the same core: a **CLI**, a **PyQt6/VTK GUI** with an inte
 
 </details>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+<img src="assets/rule.svg" width="100%" alt=""/>
 
 ## By the numbers
 
 <div align="center">
-<img src="assets/highlights.svg" width="100%" alt="25 robot models bundled · 4 array backends · 100× faster inverse dynamics · 4 IK solver strategies · 385 tests green in cad2urdf · 3 PINN tasks from one physics source"/>
+<img src="assets/figures.svg" width="100%" alt="25 robot models bundled · 4 array backends · 100× faster inverse dynamics · 4 IK solver strategies · 385 tests green in cad2urdf · 3 PINN tasks from one physics source"/>
 </div>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+<img src="assets/rule.svg" width="100%" alt=""/>
 
 ## Toolbox
 
 <div align="center">
-<img src="assets/stack.svg" width="100%" alt="Languages: Python, C, C++, MATLAB, CMake. Robotics: ROS 2 Humble, MoveIt 2, PyBullet, URDF/xacro, CoppeliaSim, screw theory and SE(3). ML and numerical: PyTorch, JAX, CUDA/Numba, CuPy, NumPy, SciPy, scikit-learn, OpenCV and YOLO. Engineering: pytest, GitHub Actions, Sphinx/ReadTheDocs, Docker, Linux, PyPI releases."/>
+<img src="assets/stack.svg" width="100%" alt="Languages: Python, C, C++, MATLAB, CMake. Robotics: ROS 2 Humble, MoveIt 2, PyBullet, URDF and xacro, CoppeliaSim, screw theory and SE(3). Numerical: NumPy, SciPy, CUDA and Numba, CuPy, PyTorch, JAX, scikit-learn, OpenCV and YOLO. Engineering: pytest, GitHub Actions, Sphinx and ReadTheDocs, Docker, Linux, PyPI releases."/>
 </div>
 
-<img src="assets/divider.svg" width="100%" alt=""/>
+<img src="assets/rule.svg" width="100%" alt=""/>
 
-## Let's talk
+## Get in touch
 
-Issues, discussions, and pull requests on any repo above are always welcome — especially around **swarm robotics**, **motion planning**, and **differentiable simulation**.
-
-📫 &nbsp;[aboelnasr1997@gmail.com](mailto:aboelnasr1997@gmail.com) &nbsp;·&nbsp; 🐙 &nbsp;[@boelnasr](https://github.com/boelnasr) &nbsp;·&nbsp; 📖 &nbsp;[ManipulaPy docs](https://manipulapy.readthedocs.io/)
+Issues, discussions, and pull requests on any repository above are welcome — especially around swarm robotics, motion planning, and differentiable simulation.
 
 <div align="center">
-<img src="assets/footer.svg" width="100%" alt=""/>
+<img src="assets/footer.svg" width="100%" alt="Drawn by boelnasr · aboelnasr1997@gmail.com · github.com/boelnasr · open to swarm, planning, differentiable simulation"/>
 </div>
 
 <!---
-boelnasr/boelnasr is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-Every graphic above is generated by assets/generate_assets.py and committed to this repo,
-so nothing depends on a third-party badge or stats service staying online.
+boelnasr/boelnasr is a special repository: its README.md appears on the GitHub profile.
+
+Every graphic above is generated by assets/generate_assets.py and committed here, so
+nothing depends on a third-party badge or stats service staying online.
 Regenerate with: python3 assets/generate_assets.py
 --->

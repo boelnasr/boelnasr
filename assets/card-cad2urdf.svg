@@ -1,41 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="588" height="206" viewBox="0 0 588 206"
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="216" viewBox="0 0 588 216"
      role="img" aria-label="cad2urdf">
-  <defs>
-    <linearGradient id="bcad2urdf" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#122036"/>
-    </linearGradient>
-    <linearGradient id="acad2urdf" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.5" y="0.5" width="587" height="205" rx="14" fill="url(#bcad2urdf)" stroke="#1e3a5f"/>
-  <rect x="1" y="1" width="586" height="4" rx="2" fill="url(#acad2urdf)"/>
-  <circle cx="34" cy="47" r="7" fill="#3b82f6" opacity="0.9">
-    <animate attributeName="opacity" values="0.35;1;0.35" dur="3s" repeatCount="indefinite"/>
-  </circle>
-  <text x="52" y="54" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="800"
-        fill="#e6edf3">cad2urdf</text>
+  <rect width="588" height="216" rx="4" fill="#0a0a0a"/>
 
-  <text x="26" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#9fb3c8">CAD assemblies → ROS 2-ready URDF packages. STEP/IGES</text>
-  <text x="26" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#9fb3c8">import, geometry-based joint inference, inertia from</text>
-  <text x="26" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#9fb3c8">meshes. CLI + PyQt6/VTK GUI + MCP server.</text>
 
-  <g transform="translate(26,160)">
-    <circle cx="5" cy="11" r="5" fill="#3776AB"/>
-    <text x="17" y="15" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600"
-          fill="#6b8199">Python</text>
-  </g>
-  <g transform="translate(107,160)">
-    <rect width="60" height="22" rx="11" fill="#3b82f6" fill-opacity="0.13"
-          stroke="#3b82f6" stroke-opacity="0.4"/>
-    <text x="30" y="15" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11"
-          font-weight="700" fill="#3b82f6">v1.0.0</text>
-  </g>
-  <g transform="translate(174,160)">
-    <rect width="79" height="22" rx="11" fill="#3b82f6" fill-opacity="0.13"
-          stroke="#3b82f6" stroke-opacity="0.4"/>
-    <text x="39" y="15" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11"
-          font-weight="700" fill="#3b82f6">385 tests</text>
-  </g>
+
+  <rect x="24" y="24" width="65" height="26" rx="13" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="57" y="42" text-anchor="middle" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="1.17">TOOL</text>
+  <text x="24" y="92" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="27" font-weight="700" fill="#ffffff" letter-spacing="0.54" text-anchor="start">CAD2URDF</text>
+  <g><path d="M484,32 l14,-7 l14,7 l0,16 l-14,7 l-14,-7 Z M484,32 l14,7 l14,-7 M498,39 l0,16" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.3"/><path d="M518,48 l10,0 M524,44 l4,4 l-4,4" fill="none" stroke="#ffffff" stroke-width="1.5"/><path d="M536,48 l10,0 M546,48 l0,-12 l8,0 M546,48 l0,12 l8,0" fill="none" stroke="#ffffff" stroke-width="1.4"/><circle cx="536" cy="48" r="2.8" fill="#ffffff"/><circle cx="554" cy="36" r="2.8" fill="#ffffff"/><circle cx="554" cy="60" r="2.8" fill="#ffffff"/></g>
+  <text x="24" y="122" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="14" font-weight="400" fill="#f0f0fa" fill-opacity="0.66" letter-spacing="0.32" text-anchor="start">CAD assemblies to ROS 2-ready URDF packages. STEP and</text>
+  <text x="24" y="143" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="14" font-weight="400" fill="#f0f0fa" fill-opacity="0.66" letter-spacing="0.32" text-anchor="start">IGES import, geometry-based joint inference, inertia</text>
+  <text x="24" y="164" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="14" font-weight="400" fill="#f0f0fa" fill-opacity="0.66" letter-spacing="0.32" text-anchor="start">from meshes. CLI, PyQt6/VTK GUI, and MCP server.</text>
+  <line x1="24" y1="172" x2="564" y2="172" stroke="#3a3a3f" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="24" y="196" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.62" letter-spacing="0.96" text-anchor="start">PYTHON</text>
+  <text x="85" y="196" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.3" letter-spacing="0.96" text-anchor="start">/</text>
+  <text x="102" y="196" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.62" letter-spacing="0.96" text-anchor="start">V1.0.0</text>
+  <text x="155" y="196" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.3" letter-spacing="0.96" text-anchor="start">/</text>
+  <text x="172" y="196" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="#f0f0fa" fill-opacity="0.62" letter-spacing="0.96" text-anchor="start">385 TESTS</text>
+  <rect x="0.5" y="0.5" width="587" height="215" rx="4" fill="none"
+        stroke="#3a3a3f"/>
 </svg>
