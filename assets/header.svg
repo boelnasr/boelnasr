@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250"
+     role="img" aria-label="boelnasr — robotics, manipulator dynamics, differentiable simulation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#122036"/>
+      <stop offset="100%" stop-color="#0d2a44"/>
+    </linearGradient>
+    <linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="60%" stop-color="#00d3d8"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <clipPath id="round"><rect width="1200" height="250" rx="16"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1200" height="250" fill="url(#bg)"/>
+    <g opacity="0.5">
+      <circle cx="120" cy="52" r="1.6" fill="#00d3d8">
+        <animate attributeName="opacity" values="0.2;1;0.2" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="330" cy="34" r="1.4" fill="#3b82f6">
+        <animate attributeName="opacity" values="1;0.2;1" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="880" cy="46" r="1.5" fill="#a855f7">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="5s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+  <g opacity="0.16" transform="translate(0,118)">
+    <path d="M0,60 Q100,34 200,60 Q300,86 400,60 Q500,34 600,60 Q700,86 800,60 Q900,34 1000,60 Q1100,86 1200,60 Q1300,34 1400,60 Q1500,86 1600,60 L1600,210 L0,210 Z" fill="#3b82f6">
+      <animateTransform attributeName="transform" type="translate"
+        values="0,0; -400,0" dur="14s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g opacity="0.22" transform="translate(0,132)">
+    <path d="M0,60 Q100,34 200,60 Q300,86 400,60 Q500,34 600,60 Q700,86 800,60 Q900,34 1000,60 Q1100,86 1200,60 Q1300,34 1400,60 Q1500,86 1600,60 L1600,210 L0,210 Z" fill="#00d3d8">
+      <animateTransform attributeName="transform" type="translate"
+        values="0,0; -400,0" dur="10s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g opacity="0.3" transform="translate(0,146)">
+    <path d="M0,60 Q100,34 200,60 Q300,86 400,60 Q500,34 600,60 Q700,86 800,60 Q900,34 1000,60 Q1100,86 1200,60 Q1300,34 1400,60 Q1500,86 1600,60 L1600,210 L0,210 Z" fill="#00d3d8">
+      <animateTransform attributeName="transform" type="translate"
+        values="0,0; -400,0" dur="7s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <g transform="translate(1042,196) scale(1.18)" stroke="#00d3d8" stroke-width="6.5"
+     stroke-linecap="round" fill="none" opacity="0.92">
+    <rect x="-30" y="4" width="60" height="10" rx="5" fill="#3b82f6" stroke="none" opacity="0.75"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate"
+        values="-18;16;-18" dur="6s" repeatCount="indefinite" calcMode="spline"
+        keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+      <line x1="0" y1="0" x2="0" y2="-62"/>
+      <circle cx="0" cy="0" r="8" fill="#0b1220" stroke="#00d3d8" stroke-width="4"/>
+      <g transform="translate(0,-62)">
+        <animateTransform attributeName="transform" type="rotate"
+          values="34;-30;34" dur="6s" repeatCount="indefinite" calcMode="spline"
+          keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"
+          additive="sum"/>
+        <line x1="0" y1="0" x2="0" y2="-50"/>
+        <circle cx="0" cy="0" r="7" fill="#0b1220" stroke="#00d3d8" stroke-width="4"/>
+        <g transform="translate(0,-50)">
+          <animateTransform attributeName="transform" type="rotate"
+            values="-26;30;-26" dur="6s" repeatCount="indefinite" calcMode="spline"
+            keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" additive="sum"/>
+          <line x1="0" y1="0" x2="0" y2="-30"/>
+          <circle cx="0" cy="0" r="6" fill="#0b1220" stroke="#00d3d8" stroke-width="4"/>
+          <path d="M-9,-30 L-9,-42 M9,-30 L9,-42" stroke-width="6"/>
+        </g>
+      </g>
+    </g>
+  </g>
+    <text x="64" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="62" font-weight="800"
+          fill="url(#ttl)" letter-spacing="-1.5">boelnasr</text>
+    <text x="66" y="146" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="16" fill="#9fb3c8"
+          letter-spacing="1.4">ROBOTICS &#183; MANIPULATOR DYNAMICS &#183; DIFFERENTIABLE SIMULATION</text>
+    <rect x="66" y="164" width="300" height="3" rx="1.5" fill="url(#ttl)" opacity="0.9">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="249" rx="16" fill="none" stroke="#1e3a5f"/>
+</svg>

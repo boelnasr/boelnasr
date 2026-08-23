@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="58" viewBox="0 0 1100 58"
+     role="img" aria-label="Screw theory, from first principles. Kinematics → Dynamics → Planning → Control. Differentiable robotics: NumPy · CuPy · PyTorch · JAX. Physics-informed networks for robot motion. CAD → URDF → ROS 2, end to end.">
+
+  <defs>
+    <clipPath id="c0">
+      <rect x="322.8" y="0" width="0" height="58">
+        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
+          keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;0;454.4;454.4;454.4;454.4"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c0)" opacity="0">
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;1;1;1;0;0"/>
+    <text x="322.8" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
+          fill="#00d3d8">Screw theory, from first principles.</text>
+  </g>
+  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
+    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="322.8;322.8;777.2;777.2;777.2;777.2"/>
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.0000;0.0840;0.1940;0.2000;1" values="0;1;1;1;0;0"/>
+  </rect>
+  <defs>
+    <clipPath id="c1">
+      <rect x="278.6" y="0" width="0" height="58">
+        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
+          keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;0;542.7;542.7;542.7;542.7"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c1)" opacity="0">
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;1;1;1;0;0"/>
+    <text x="278.6" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
+          fill="#00d3d8">Kinematics → Dynamics → Planning → Control.</text>
+  </g>
+  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
+    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="278.6;278.6;821.4;821.4;821.4;821.4"/>
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.2000;0.2840;0.3940;0.4000;1" values="0;1;1;1;0;0"/>
+  </rect>
+  <defs>
+    <clipPath id="c2">
+      <rect x="209.2" y="0" width="0" height="58">
+        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
+          keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;0;681.5;681.5;681.5;681.5"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c2)" opacity="0">
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;1;1;1;0;0"/>
+    <text x="209.2" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
+          fill="#00d3d8">Differentiable robotics: NumPy · CuPy · PyTorch · JAX.</text>
+  </g>
+  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
+    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="209.2;209.2;890.8;890.8;890.8;890.8"/>
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.4000;0.4840;0.5940;0.6000;1" values="0;1;1;1;0;0"/>
+  </rect>
+  <defs>
+    <clipPath id="c3">
+      <rect x="278.6" y="0" width="0" height="58">
+        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
+          keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;0;542.7;542.7;542.7;542.7"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c3)" opacity="0">
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;1;1;1;0;0"/>
+    <text x="278.6" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
+          fill="#00d3d8">Physics-informed networks for robot motion.</text>
+  </g>
+  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
+    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="278.6;278.6;821.4;821.4;821.4;821.4"/>
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.6000;0.6840;0.7940;0.8000;1" values="0;1;1;1;0;0"/>
+  </rect>
+  <defs>
+    <clipPath id="c4">
+      <rect x="354.4" y="0" width="0" height="58">
+        <animate attributeName="width" dur="17.0s" repeatCount="indefinite"
+          keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;0;391.3;391.3;391.3;391.3"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c4)" opacity="0">
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;1;1;1;0;0"/>
+    <text x="354.4" y="37" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="21" font-weight="600"
+          fill="#00d3d8">CAD → URDF → ROS 2, end to end.</text>
+  </g>
+  <rect y="18" width="2.5" height="24" fill="#00d3d8" opacity="0">
+    <animate attributeName="x" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="354.4;354.4;745.6;745.6;745.6;745.6"/>
+    <animate attributeName="opacity" dur="17.0s" repeatCount="indefinite"
+      keyTimes="0;0.8000;0.8840;0.9940;1.0000;1" values="0;1;1;1;0;0"/>
+  </rect>
+</svg>

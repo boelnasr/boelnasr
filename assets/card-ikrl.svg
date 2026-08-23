@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="206" viewBox="0 0 588 206"
+     role="img" aria-label="IK_RL">
+  <defs>
+    <linearGradient id="bikrl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#122036"/>
+    </linearGradient>
+    <linearGradient id="aikrl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="587" height="205" rx="14" fill="url(#bikrl)" stroke="#1e3a5f"/>
+  <rect x="1" y="1" width="586" height="4" rx="2" fill="url(#aikrl)"/>
+  <circle cx="34" cy="47" r="7" fill="#f59e0b" opacity="0.9">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="52" y="54" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="800"
+        fill="#e6edf3">IK_RL</text>
+
+  <text x="26" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#9fb3c8">Multi-agent PPO for inverse kinematics — one actor per</text>
+  <text x="26" y="112" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#9fb3c8">joint, centralized critic, GAE, per-joint clip params and</text>
+  <text x="26" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13.5" fill="#9fb3c8">dynamic difficulty, trained on a KUKA IIWA in PyBullet.</text>
+
+  <g transform="translate(26,160)">
+    <circle cx="5" cy="11" r="5" fill="#EE4C2C"/>
+    <text x="17" y="15" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600"
+          fill="#6b8199">PyTorch</text>
+  </g>
+  <g transform="translate(114,160)">
+    <rect width="54" height="22" rx="11" fill="#f59e0b" fill-opacity="0.13"
+          stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text x="27" y="15" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11"
+          font-weight="700" fill="#f59e0b">MAPPO</text>
+  </g>
+  <g transform="translate(175,160)">
+    <rect width="73" height="22" rx="11" fill="#f59e0b" fill-opacity="0.13"
+          stroke="#f59e0b" stroke-opacity="0.4"/>
+    <text x="36" y="15" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11"
+          font-weight="700" fill="#f59e0b">PyBullet</text>
+  </g>
+</svg>

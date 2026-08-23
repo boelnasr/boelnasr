@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="130" viewBox="0 0 1200 130"
+     role="presentation">
+  <defs>
+    <linearGradient id="fbg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0b1220"/><stop offset="100%" stop-color="#0d2a44"/>
+    </linearGradient>
+    <clipPath id="fr"><rect width="1200" height="130" rx="16"/></clipPath>
+  </defs>
+  <g clip-path="url(#fr)">
+    <rect width="1200" height="130" fill="url(#fbg)"/>
+
+  <g opacity="0.3">
+    <path d="M0,72 Q100,48 200,72 Q300,96 400,72 Q500,48 600,72 Q700,96 800,72 Q900,48 1000,72 Q1100,96 1200,72 Q1300,48 1400,72 Q1500,96 1600,72 L1600,0 L0,0 Z" fill="#00d3d8">
+      <animateTransform attributeName="transform" type="translate"
+        values="-400,0; 0,0" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g opacity="0.2">
+    <path d="M0,72 Q100,48 200,72 Q300,96 400,72 Q500,48 600,72 Q700,96 800,72 Q900,48 1000,72 Q1100,96 1200,72 Q1300,48 1400,72 Q1500,96 1600,72 L1600,0 L0,0 Z" fill="#3b82f6">
+      <animateTransform attributeName="transform" type="translate"
+        values="-400,0; 0,0" dur="11s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g opacity="0.14">
+    <path d="M0,72 Q100,48 200,72 Q300,96 400,72 Q500,48 600,72 Q700,96 800,72 Q900,48 1000,72 Q1100,96 1200,72 Q1300,48 1400,72 Q1500,96 1600,72 L1600,0 L0,0 Z" fill="#a855f7">
+      <animateTransform attributeName="transform" type="translate"
+        values="-400,0; 0,0" dur="15s" repeatCount="indefinite"/>
+    </path>
+  </g>
+    <text x="600.0" y="108" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,Consolas,monospace" font-size="13"
+          fill="#9fb3c8" letter-spacing="1.2">thanks for scrolling &#183; aboelnasr1997@gmail.com</text>
+  </g>
+</svg>
