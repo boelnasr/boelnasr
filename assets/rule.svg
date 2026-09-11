@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24"
+     role="presentation"><style>:root{--surface:#ffffff;--foreground:#1f2328;--muted:#3d444d;--line:#d1d9e0}</style>
+  <line x1="0" y1="12" x2="1200" y2="12" stroke="var(--line)" stroke-opacity="1.0" stroke-width="1"/>
+</svg>

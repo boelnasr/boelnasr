@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="92" viewBox="0 0 1200 92"
+     role="img" aria-label="Contact">
+  <style>:root{--surface:#0d1117;--foreground:#f0f6fc;--muted:#c9d1d9;--line:#3d444d}</style>
+
+
+
+  <text x="44" y="42" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.45" letter-spacing="0.96" text-anchor="start">DRAWN BY</text>
+  <text x="44" y="66" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="15" font-weight="400" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">boelnasr</text>
+  <line x1="274" y1="24" x2="274" y2="68" stroke="var(--line)" stroke-width="1"/>
+  <text x="294" y="42" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.45" letter-spacing="0.96" text-anchor="start">CONTACT</text>
+  <text x="294" y="66" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="15" font-weight="400" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">aboelnasr1997@gmail.com</text>
+  <line x1="614" y1="24" x2="614" y2="68" stroke="var(--line)" stroke-width="1"/>
+  <text x="634" y="42" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.45" letter-spacing="0.96" text-anchor="start">REPOSITORY</text>
+  <text x="634" y="66" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="15" font-weight="400" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">github.com/boelnasr</text>
+  <line x1="914" y1="24" x2="914" y2="68" stroke="var(--line)" stroke-width="1"/>
+  <text x="934" y="42" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.45" letter-spacing="0.96" text-anchor="start">OPEN TO</text>
+  <text x="934" y="66" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="15" font-weight="400" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">swarm · planning · diff-sim</text>
+</svg>

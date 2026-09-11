@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="120" viewBox="0 0 588 120"
+     role="img" aria-label="ManipulaPy — library">
+  <style>:root{--surface:#ffffff;--foreground:#1f2328;--muted:#3d444d;--line:#d1d9e0}</style>
+
+
+
+  <text x="24" y="74" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="32" font-weight="700" fill="var(--foreground)" letter-spacing="0.64" text-anchor="start">MANIPULAPY</text>
+  <g><path d="M460,78 L510.0,78 M460,78 L490.8,38.6" fill="none" stroke="var(--foreground)" stroke-opacity="0.85" stroke-width="1.7" stroke-linecap="round"/><path d="M475.0,78.0 A15,15 0 0 0 469.2,66.2" fill="none" stroke="var(--foreground)" stroke-opacity="0.85" stroke-width="1.5"/><path d="M483.0,78.0 A23,23 0 0 0 474.2,59.9" fill="none" stroke="var(--foreground)" stroke-opacity="0.4" stroke-width="1.5"/><circle cx="460" cy="78" r="2.8" fill="var(--foreground)"/></g>
+</svg>

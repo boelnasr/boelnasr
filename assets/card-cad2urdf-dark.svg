@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="120" viewBox="0 0 588 120"
+     role="img" aria-label="cad2urdf — tool">
+  <style>:root{--surface:#0d1117;--foreground:#f0f6fc;--muted:#c9d1d9;--line:#3d444d}</style>
+
+
+
+  <text x="24" y="74" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="32" font-weight="700" fill="var(--foreground)" letter-spacing="0.64" text-anchor="start">CAD2URDF</text>
+  <g><path d="M480,51 l13,-7 l13,7 l0,15 l-13,7 l-13,-7 Z" fill="none" stroke="var(--foreground)" stroke-opacity="0.55" stroke-width="1.4" stroke-linejoin="round"/><path d="M480,51 l13,7 l13,-7 M493,58 l0,15" fill="none" stroke="var(--foreground)" stroke-opacity="0.55" stroke-width="1.4"/><path d="M513,66 l9,0 M518,62 l4,4 l-4,4" fill="none" stroke="var(--foreground)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="534.2" y1="66.0" x2="542.0" y2="66.0" stroke="var(--foreground)" stroke-opacity="0.75" stroke-width="1.4"/><path d="M542,66 L542,54 L550.8,54" fill="none" stroke="var(--foreground)" stroke-opacity="0.75" stroke-width="1.4"/><path d="M542,66 L542,78 L550.8,78" fill="none" stroke="var(--foreground)" stroke-opacity="0.75" stroke-width="1.4"/><circle cx="531.0" cy="66.0" r="3.4" fill="var(--surface)" stroke="var(--foreground)" stroke-opacity="1.0" stroke-width="1.5"/><circle cx="554.0" cy="54.0" r="3.2" fill="var(--surface)" stroke="var(--foreground)" stroke-opacity="1.0" stroke-width="1.5"/><circle cx="554.0" cy="78.0" r="3.2" fill="var(--surface)" stroke="var(--foreground)" stroke-opacity="1.0" stroke-width="1.5"/></g>
+</svg>

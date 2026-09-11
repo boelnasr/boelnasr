@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="336" viewBox="0 0 1200 336"
+     role="img" aria-label="By the numbers">
+  <style>:root{--surface:#ffffff;--foreground:#1f2328;--muted:#3d444d;--line:#d1d9e0}</style>
+
+  <text x="24" y="30" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.62" letter-spacing="0.96" text-anchor="start">BY THE NUMBERS</text>
+
+  <text x="1176" y="30" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.62" letter-spacing="0.96" text-anchor="end">FIGURES</text>
+
+  <line x1="24" y1="70" x2="572" y2="70" stroke="var(--line)" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="128" y="120" text-anchor="end" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="46" font-weight="700" fill="var(--foreground)" letter-spacing="0.92" style="font-variant-numeric:tabular-nums">25</text>
+  <text x="150" y="106" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">robot models bundled</text>
+  <text x="150" y="128" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.5" letter-spacing="0.96" text-anchor="start">UR / KUKA / FRANKA / KINOVA / ABB</text>
+  <line x1="600" y1="70" x2="1148" y2="70" stroke="var(--line)" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="704" y="120" text-anchor="end" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="46" font-weight="700" fill="var(--foreground)" letter-spacing="0.92" style="font-variant-numeric:tabular-nums">4</text>
+  <text x="726" y="106" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">array backends</text>
+  <text x="726" y="128" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.5" letter-spacing="0.96" text-anchor="start">NUMPY / CUPY / PYTORCH / JAX</text>
+  <line x1="24" y1="152" x2="572" y2="152" stroke="var(--line)" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="128" y="202" text-anchor="end" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="46" font-weight="700" fill="var(--foreground)" letter-spacing="0.92" style="font-variant-numeric:tabular-nums">100&#215;</text>
+  <text x="150" y="188" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">faster inverse dynamics</text>
+  <text x="150" y="210" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.5" letter-spacing="0.96" text-anchor="start">CUDA KERNELS, AUTO-ENGAGED ON SIZE</text>
+  <line x1="600" y1="152" x2="1148" y2="152" stroke="var(--line)" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="704" y="202" text-anchor="end" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="46" font-weight="700" fill="var(--foreground)" letter-spacing="0.92" style="font-variant-numeric:tabular-nums">4</text>
+  <text x="726" y="188" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">IK solver strategies</text>
+  <text x="726" y="210" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.5" letter-spacing="0.96" text-anchor="start">DLS / SQP / TRAC-IK / MULTI-START</text>
+  <line x1="24" y1="234" x2="572" y2="234" stroke="var(--line)" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="128" y="284" text-anchor="end" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="46" font-weight="700" fill="var(--foreground)" letter-spacing="0.92" style="font-variant-numeric:tabular-nums">385</text>
+  <text x="150" y="270" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">tests green in cad2urdf</text>
+  <text x="150" y="292" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.5" letter-spacing="0.96" text-anchor="start">CLI / GUI / MCP SERVER</text>
+  <line x1="600" y1="234" x2="1148" y2="234" stroke="var(--line)" stroke-opacity="1.0" stroke-width="1"/>
+  <text x="704" y="284" text-anchor="end" font-family="'D-DIN-Bold','D-DIN Condensed','Arial Narrow',Arial,Verdana,sans-serif" font-size="46" font-weight="700" fill="var(--foreground)" letter-spacing="0.92" style="font-variant-numeric:tabular-nums">3</text>
+  <text x="726" y="270" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="16" font-weight="700" fill="var(--foreground)" fill-opacity="1.0" letter-spacing="0.32" text-anchor="start">PINN tasks, one physics source</text>
+  <text x="726" y="292" font-family="'D-DIN','Arial Narrow',Arial,Verdana,sans-serif" font-size="12" fill="var(--muted)" fill-opacity="0.5" letter-spacing="0.96" text-anchor="start">DYNAMICS / IK / TRAJECTORY</text>
+</svg>
