@@ -2,7 +2,7 @@
 
 <img src="assets/header.svg" width="100%" alt="boelnasr — robot manipulators, kinematics, dynamics, control"/>
 
-<img src="assets/typing.svg" width="100%" alt="Screw theory, from first principles. Kinematics, dynamics, planning, control. Differentiable on NumPy, CuPy, PyTorch, JAX. Physics-informed networks for robot motion. CAD, URDF, ROS 2, end to end."/>
+<img src="assets/typing.svg" width="100%" alt="Screw theory, from first principles. Kinematics, dynamics, planning, control. Autodiff with PyTorch and JAX. Physics-informed networks for robot motion. CAD, URDF, ROS 2, end to end."/>
 
 </div>
 
@@ -19,7 +19,7 @@ Classical solvers handle physical constraints by construction. Learned models tr
 | | |
 |:--|:--|
 | **Manipulators end to end** | Screw-theory kinematics, rigid-body dynamics, trajectory planning, and control implemented from first principles |
-| **Differentiable and GPU-accelerated** | The same math across four array backends, so `∂FK/∂θ` comes from autodiff rather than finite differences |
+| **Differentiable and GPU-accelerated** | The same math across NumPy, CuPy, PyTorch, and JAX, with autodiff through PyTorch and JAX for derivatives such as `∂FK/∂θ` |
 | **Learning for motion** | Physics-informed networks and multi-agent RL for inverse kinematics, dynamics, and trajectory generation |
 | **Closing the loop to ROS 2** | CAD assemblies to URDF packages, MoveIt 2 integration, PyBullet simulation, stereo-vision perception |
 
@@ -27,14 +27,29 @@ Classical solvers handle physical constraints by construction. Learned models tr
 
 ## Featured projects
 
-<div align="center">
+<a href="https://github.com/boelnasr/ManipulaPy"><img src="assets/card-manipulapy.svg" width="588" alt="ManipulaPy — robotics library"/></a>
 
-<a href="https://github.com/boelnasr/ManipulaPy"><img src="assets/card-manipulapy.svg" width="49%" alt="ManipulaPy"/></a>
-<a href="https://github.com/boelnasr/manipulapy-pinn"><img src="assets/card-pinn.svg" width="49%" alt="manipulapy-pinn"/></a>
-<a href="https://github.com/boelnasr/CAD_TO_URDF"><img src="assets/card-cad2urdf.svg" width="49%" alt="cad2urdf"/></a>
-<a href="https://github.com/boelnasr/IK_RL"><img src="assets/card-ikrl.svg" width="49%" alt="IK_RL"/></a>
+The full manipulator stack behind one API: kinematics, dynamics, control, planning, simulation, and perception, with GPU acceleration for larger workloads.
 
-</div>
+[Repository](https://github.com/boelnasr/ManipulaPy) · [PyPI](https://pypi.org/project/ManipulaPy/) · [Documentation](https://manipulapy.readthedocs.io/)
+
+<a href="https://github.com/boelnasr/manipulapy-pinn"><img src="assets/card-pinn.svg" width="588" alt="manipulapy-pinn — physics-informed learning"/></a>
+
+Physics-informed networks for robot motion: forward dynamics uses precomputed ManipulaPy physics terms, inverse kinematics differentiates through live forward kinematics, and trajectory training uses a learned dynamics surrogate.
+
+[Repository](https://github.com/boelnasr/manipulapy-pinn) · PyTorch · Forward dynamics · Inverse kinematics · Trajectories
+
+<a href="https://github.com/boelnasr/CAD_TO_URDF"><img src="assets/card-cad2urdf.svg" width="588" alt="cad2urdf — CAD to robot descriptions"/></a>
+
+CAD assemblies to ROS 2-ready URDF packages, with STEP/IGES import, geometry-based joint inference, and inertia from meshes. Available through a CLI, a PyQt6/VTK GUI, and an MCP server.
+
+[Repository](https://github.com/boelnasr/CAD_TO_URDF) · Python · ROS 2 · URDF
+
+<a href="https://github.com/boelnasr/IK_RL"><img src="assets/card-ikrl.svg" width="588" alt="IK_RL — reinforcement learning for inverse kinematics"/></a>
+
+Multi-agent PPO for inverse kinematics: one actor per joint, a centralized critic, and dynamic training difficulty, using PyTorch and PyBullet.
+
+[Repository](https://github.com/boelnasr/IK_RL) · PyTorch · MAPPO · PyBullet
 
 <details open>
 <summary><b>ManipulaPy — the full manipulator stack, one API</b></summary>
@@ -62,7 +77,7 @@ Kinematics, dynamics, control, planning, simulation, and perception all share th
 - CUDA kernels that engage on problem size — 40×+ on trajectories, 100×+ on inverse dynamics
 - Native NumPy 2.0 URDF parser with `package://` and ROS package discovery
 - 25 bundled robots — UR, Fanuc, KUKA, Kinova, Franka, UFactory, Robotiq, ABB
-- CI across Python 3.9–3.12, coverage reporting, layered zero-dependency core
+- CI across Python 3.9–3.12, coverage reporting, lightweight numerical core (NumPy, SciPy, Matplotlib, Numba, and Pillow)
 
 </td>
 </tr>
@@ -87,11 +102,11 @@ Kinematics, dynamics, control, planning, simulation, and perception all share th
 
 > [`boelnasr/manipulapy-pinn`](https://github.com/boelnasr/manipulapy-pinn) · Python · PyTorch
 
-ManipulaPy is the ground truth for every physics term — no hand-derived approximations anywhere in the loss functions.
+Physics signals are grounded in ManipulaPy, with a different training path for each task: precomputed dynamics terms, live differentiable forward kinematics, or a learned dynamics surrogate.
 
 | Task | What it learns | Physics signal |
 |:--|:--|:--|
-| **Forward dynamics** | q̈ = f<sub>θ</sub>(q, q̇, τ) | Equation-of-motion residual against true M(q), C(q,q̇), g(q) |
+| **Forward dynamics** | q̈ = f<sub>θ</sub>(q, q̇, τ) | Equation-of-motion residual using M(q), C(q,q̇), and g(q) precomputed through ManipulaPy; gradients flow through the network prediction |
 | **Inverse kinematics** | q = h<sub>θ</sub>(target pose) | FK residual differentiated live through ManipulaPy's forward kinematics |
 | **Trajectory** | q<sub>θ</sub>(t), a whole trajectory | EOM residual through a trained dynamics surrogate, collocation-style |
 
@@ -156,6 +171,10 @@ Three front-ends over the same core: a CLI, a PyQt6/VTK GUI with an interactive 
 ## Get in touch
 
 Issues, discussions, and pull requests on any repository above are welcome — especially around swarm robotics, motion planning, and differentiable simulation.
+
+[Email me](mailto:aboelnasr1997@gmail.com) · [LinkedIn](https://www.linkedin.com/in/mohamed-aboelnasr)
+
+`aboelnasr1997@gmail.com`
 
 <div align="center">
 <img src="assets/footer.svg" width="100%" alt="Drawn by boelnasr · aboelnasr1997@gmail.com · github.com/boelnasr · open to swarm, planning, differentiable simulation"/>

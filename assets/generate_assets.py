@@ -167,7 +167,7 @@ def typing():
     lines = [
         "screw theory, from first principles",
         "kinematics / dynamics / planning / control",
-        "differentiable on numpy, cupy, pytorch, jax",
+        "autodiff with pytorch and jax",
         "physics-informed networks for robot motion",
         "cad / urdf / ros 2, end to end",
     ]
@@ -298,7 +298,7 @@ def figures():
 
 
 # ---------------------------------------------------------------------------
-# card-*.svg — hairline band, ghost pill role, imagery as the only ornament
+# card-*.svg — large project titles; descriptions live in reflowable Markdown
 # ---------------------------------------------------------------------------
 def _seg(p, q, rp=0.0, rq=0.0, op=0.4, sw=1.3):
     """A link that stops at each node's edge instead of running under it."""
@@ -387,39 +387,20 @@ def glyph_agents(x, y):
 
 
 CARDS = [
-    ("manipulapy", "ManipulaPy", "library", glyph_arm,
-     ["The full manipulator stack behind one API — kinematics,",
-      "dynamics, control, planning, simulation, perception.",
-      "GPU kernels engage on size; 25 robots bundled."],
-     ["Python", "PyPI", "Docs", "JOSS review"]),
-    ("pinn", "manipulapy-pinn", "research", glyph_net,
-     ["Physics-informed networks for manipulators, every",
-      "residual differentiated live through real kinematics",
-      "and dynamics — no hand-derived approximations."],
-     ["PyTorch", "Forward dynamics", "IK", "Trajectory"]),
-    ("cad2urdf", "cad2urdf", "tool", glyph_tree,
-     ["CAD assemblies to ROS 2-ready URDF packages. STEP and",
-      "IGES import, geometry-based joint inference, inertia",
-      "from meshes. CLI, PyQt6/VTK GUI, and MCP server."],
-     ["Python", "v1.0.0", "385 tests"]),
-    ("ikrl", "IK_RL", "experiment", glyph_agents,
-     ["Multi-agent PPO for inverse kinematics — one actor per",
-      "joint, centralized critic, GAE, per-joint clip params",
-      "and dynamic difficulty, on a KUKA IIWA in PyBullet."],
-     ["PyTorch", "MAPPO", "PyBullet"]),
+    ("manipulapy", "ManipulaPy", "library", glyph_arm),
+    ("pinn", "manipulapy-pinn", "research", glyph_net),
+    ("cad2urdf", "cad2urdf", "tool", glyph_tree),
+    ("ikrl", "IK_RL", "experiment", glyph_agents),
 ]
 
 
-def card(key, title, role, glyph, desc, meta):
-    W, H = 588, 216
-    c = ghost_pill(24, 24, role)
-    c += display(24, 92, title, 27)
+def card(key, title, role, glyph):
+    # At a 320px display width the title remains approximately 17px tall.
+    # Keep descriptions and metadata in README.md so they reflow on phones.
+    W, H = 588, 120
+    c = display(24, 74, title, 32)
     c += f'\n  <g>{glyph(W - 108, 62)}</g>'
-    for i, ln in enumerate(desc):
-        c += body(24, 122 + i * 21, ln, 14, op=0.66)
-    c += hairline(24, H - 44, W - 24)
-    c += micro(24, H - 20, "   /   ".join(meta), op=0.62)
-    return plate(W, H, c, ground=NIGHT_SOFT, label=title)
+    return plate(W, H, c, ground=NIGHT_SOFT, label=f"{title} — {role}")
 
 
 # ---------------------------------------------------------------------------
@@ -450,5 +431,5 @@ if __name__ == "__main__":
     write("stack.svg", stack())
     write("figures.svg", figures())
     write("footer.svg", footer())
-    for key, title, role, glyph, desc, meta in CARDS:
-        write(f"card-{key}.svg", card(key, title, role, glyph, desc, meta))
+    for key, title, role, glyph in CARDS:
+        write(f"card-{key}.svg", card(key, title, role, glyph))
